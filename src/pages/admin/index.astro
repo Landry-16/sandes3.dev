@@ -1,0 +1,25 @@
+---
+/**
+ * The backoffice: a static shell, the app itself is src/admin/App.tsx. Access is checked by
+ * every API call (src/pages/api/admin), never by this page.
+ */
+import "@fontsource/instrument-serif/400.css";
+import "@fontsource-variable/geologica";
+import "../../admin/admin.css";
+import App from "../../admin/App";
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="same-origin" />
+    <title>Backoffice · Sandes Savarimuthu</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <App client:only="preact" />
+  </body>
+</html>

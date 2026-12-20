@@ -1,14 +1,19 @@
-/** Identity and contact details, shared by every page and by the CV. */
+import words from "./profile.json";
+
+/**
+ * Identity and contact details, shared by every page. The role, tagline and availability
+ * come from profile.json, editable from the backoffice (Profil tab).
+ */
 export const profile = {
   name: "Sandes Savarimuthu",
   firstName: "Sandes",
   lastName: "Savarimuthu",
-  role: "Développeur logiciel et web",
+  role: words.fr.role,
   city: "Paris",
   email: "dulnakasandes16@gmail.com",
   /** The positioning sentence under the name, for clients and recruiters alike. */
-  tagline: "Je conçois des sites vitrines pour des indépendants, et des logiciels fiables.",
-  availability: "Disponible pour des missions. Stage de 6 mois recherché, à partir de fin mars 2027.",
+  tagline: words.fr.tagline,
+  availability: words.fr.availability,
   links: {
     github: "https://github.com/Landry-16",
     linkedin: "https://www.linkedin.com/in/sandes-savarimuthu/",
@@ -16,14 +21,14 @@ export const profile = {
     nacre: "https://nacre.sandess.dev",
     nacreQuote: "https://nacre.sandess.dev/contact/",
   },
-} as const;
+};
 
 /** The English words of the profile; the rest is shared. */
 export const profileEn = {
   ...profile,
-  role: "Software and web developer",
-  tagline: "I build showcase websites for independents, and reliable software.",
-  availability: "Open to projects. Looking for a 6-month internship starting late March 2027.",
+  role: words.en.role,
+  tagline: words.en.tagline,
+  availability: words.en.availability,
   links: { ...profile.links, nacre: "https://nacre.sandess.dev/en/", nacreQuote: "https://nacre.sandess.dev/en/contact/" },
 };
 

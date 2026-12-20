@@ -6,7 +6,7 @@ Le site est une pièce sombre éclairée par le curseur. L'accueil est rendu en 
 
 ## Stack
 
-- [Astro](https://astro.build) 5, TypeScript strict, site entièrement statique.
+- [Astro](https://astro.build) 5, TypeScript strict, pages statiques ; le backoffice (`/admin`, Preact) et son API tournent sur Vercel.
 - WebGL2 et GLSL pour le rendu de l'accueil, avec une image fixe de secours si le navigateur ne le permet pas.
 - Polices auto-hébergées : Instrument Serif et Geologica.
 - Hébergement sur Vercel.
@@ -18,8 +18,8 @@ Node.js 22 recommandé.
 ```bash
 npm install
 npm run dev        # serveur de développement sur http://localhost:4321
-npm run build      # vérification des types puis build dans dist/
-npm run preview    # sert le build
+npm run build      # vérification des types puis build pour Vercel (.vercel/output)
+ADMIN_LOCAL=1 npm run dev   # backoffice local sur /admin (voir Backoffice)
 ```
 
 ## Gérer les projets
@@ -67,7 +67,38 @@ Après une reconstruction, vérifiez l'absence de tiret cadratin dans `public/te
 
 ## CV
 
-Le CV est le PDF `public/cv-sandes-savarimuthu.pdf` : la page `/cv` en affiche l'image (`src/assets/cv/page-1.png`, à régénérer avec `pdftoppm -r 220 -png public/cv-sandes-savarimuthu.pdf src/assets/cv/page`) et les boutons le téléchargent. Le CV anglais `public/cv-sandes-savarimuthu-en.pdf` et son image viennent de `scripts/cv/cv-en.html` : `npm run cv:en` (Playwright et pdftoppm requis), à relancer après chaque modification. `src/data/cv.ts` alimente la section Parcours, en français et en anglais.
+Le contenu du CV est dans `src/data/cv.json` : projets retenus (par leur slug), hackathons, expériences, formation, compétences, en français et en anglais. La même source alimente la section Parcours du site.
+
+`npm run cv` imprime les deux PDF (`public/cv-sandes-savarimuthu.pdf` et `-en.pdf`) et leurs images pour la page `/cv` (`src/assets/cv/`), avec le gabarit partagé `scripts/cv/template.mjs`. Il faut Playwright (`npx playwright install chromium`) et pdftoppm (poppler) ; `CHROME_PATH` permet d'utiliser un autre Chrome. Le script échoue si un CV dépasse une page.
+
+Sur GitHub, l'action `.github/workflows/cv.yml` relance l'impression à chaque modification du CV ou des projets sur `main`, puis commite les PDF.
+
+## Backoffice
+
+`/admin` permet de tout modifier depuis le navigateur : projets (ordre par glisser-déposer, mise en avant, visibilité, textes FR et EN, images), hackathons, expériences, CV (choix des projets, aperçu de la page imprimée) et textes de l'accueil. Les modifications restent dans le navigateur jusqu'à « Publier », qui crée un seul commit `[admin] …` sur `main` ; Vercel redéploie et l'action CV réimprime les PDF. L'historique permet d'annuler une publication (commit inverse).
+
+Seules les routes `src/pages/api/admin/*` tournent sur des fonctions Vercel, toutes les pages restent statiques.
+
+### Mise en route (une fois)
+
+1. **Application OAuth GitHub** : GitHub, Settings, Developer settings, OAuth Apps, New OAuth App. Homepage `https://sandess.dev`, callback `https://sandess.dev/api/admin/callback`. Noter le Client ID et générer un Client secret.
+2. **Jeton d'écriture** : GitHub, Settings, Developer settings, Fine-grained tokens. Dépôt `Landry-16/sandes3.dev` seulement, permission **Contents : Read and write** (rien d'autre).
+3. **Variables Vercel** (Project, Settings, Environment Variables, en Production) :
+
+| Variable | Valeur |
+| --- | --- |
+| `ADMIN_GITHUB_CLIENT_ID` | Client ID de l'application OAuth |
+| `ADMIN_GITHUB_CLIENT_SECRET` | Client secret |
+| `ADMIN_GITHUB_TOKEN` | jeton fine-grained |
+| `ADMIN_SESSION_SECRET` | 32 caractères aléatoires ou plus (`openssl rand -base64 48`) |
+| `ADMIN_GITHUB_ID` | facultatif, `180943498` par défaut (seul compte autorisé) |
+| `ADMIN_REPO`, `ADMIN_BRANCH` | facultatifs, `Landry-16/sandes3.dev` et `main` par défaut |
+
+La connexion passe par GitHub ; seul le compte dont l'identifiant numérique est `ADMIN_GITHUB_ID` obtient une session (cookie signé, 8 h). Le jeton d'écriture ne quitte jamais le serveur.
+
+### En local
+
+`ADMIN_LOCAL=1 npm run dev`, puis http://localhost:4321/admin : pas de connexion, « Publier » écrit directement dans les fichiers du dossier (à commiter soi-même).
 
 Version anglaise sous `/en/` : textes de l'interface dans `src/lib/i18n.ts`, projets traduits dans `src/content/projects-en/` (même nom de fichier que le projet français), liens internes préfixés par `src/middleware.ts`.
 
@@ -79,7 +110,9 @@ src/
   content/         projets en Markdown
   data/            profil, CV, modèles
   layouts/         gabarits de page
-  pages/           accueil, projets, CV, 404
+  admin/           interface du backoffice (Preact)
+  lib/admin/       API du backoffice : session, GitHub, validation
+  pages/           accueil, projets, CV, 404, admin, api/admin
   scripts/         rendu de l'accueil et éclairage au curseur
     tracer/        path tracer WebGL2 et shaders GLSL
 demo-sites/        contenu fictif des modèles de sites
