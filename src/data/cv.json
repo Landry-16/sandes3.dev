@@ -96,7 +96,11 @@
       "date": "Nov. 2026",
       "dateEn": "Nov. 2026",
       "line": "21 h avec Meta et le CISPA : localiser un watermark dans des images (PyTorch, supercalculateur JURECA).",
-      "lineEn": "21 hours with Meta and CISPA: locating a watermark in images (PyTorch, JURECA supercomputer)."
+      "lineEn": "21 hours with Meta and CISPA: locating a watermark in images (PyTorch, JURECA supercomputer).",
+      "place": "Paris",
+      "organizers": "CISPA, Meta, PoC Innovation et Epitech",
+      "organizersEn": "CISPA, Meta, PoC Innovation and Epitech",
+      "project": "eai-championship"
     },
     {
       "title": "Paris AI Hackathon, Cybersecurity Edition",
@@ -106,7 +110,10 @@
       "date": "Déc. 2026",
       "dateEn": "Dec. 2026",
       "line": "Hackathon IA et sécurité en équipe, red team contre blue team.",
-      "lineEn": "AI and security team hackathon, red team against blue team."
+      "lineEn": "AI and security team hackathon, red team against blue team.",
+      "place": "Paris",
+      "organizers": "Lytvyn.AI.Foundation et L'Aventura",
+      "organizersEn": "Lytvyn.AI.Foundation and L'Aventura"
     }
   ],
   "fr": {

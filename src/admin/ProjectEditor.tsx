@@ -219,7 +219,7 @@ export function ProjectEditor({ slug, onClose, toast }: { slug: string; onClose:
           <h3>Réglages</h3>
           <Switch on={!!d.featured} label="Mis en avant sur l'accueil" onChange={(on) => fr({ featured: on ? true : undefined })} />
           <Switch on={d.visible !== false} label="Visible sur le site" onChange={(on) => fr({ visible: on ? undefined : false })} />
-          <Chips label="Type" options={["École", "Personnel", "Freelance"]} value={d.kind as "École"} onChange={(v) => fr({ kind: v })} />
+          <Chips label="Type" options={["École", "Personnel", "Freelance", "Hackathon"]} value={d.kind as "École"} onChange={(v) => fr({ kind: v })} />
           <Chips label="Statut" options={["Terminé", "En cours"]} value={(d.status ?? "Terminé") as "Terminé"} onChange={(v) => fr({ status: v === "Terminé" ? undefined : v })} />
           <Field label="Année" type="number" value={d.year} onInput={(v) => fr({ year: Number(v) || undefined })} />
           <Field label="Équipe" value={d.team} onInput={(v) => fr({ team: v })} placeholder="Solo, En équipe…" />

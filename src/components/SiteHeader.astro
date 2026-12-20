@@ -2,24 +2,92 @@
 import { switchPath, t } from "../lib/i18n";
 
 const w = t(Astro.url);
+/** `section` is the id of the matching section on the home page, lit while it is on screen. */
 const links = [
-  { href: "/#demos", label: w.nav.demos },
-  { href: "/#projects", label: w.nav.projects },
-  { href: "/#background", label: w.nav.background },
-  { href: "/cv", label: w.nav.cv },
-  { href: "/#contact", label: w.nav.contact },
+  { href: "/hackathons", label: w.nav.hackathons, section: "hackathons" },
+  { href: "/projects", label: w.nav.projects, section: "projects" },
+  { href: "/experiences", label: w.nav.experiences, section: "experiences" },
+  { href: "/#freelance", label: w.nav.freelance, section: "freelance" },
+  { href: "/#contact", label: w.nav.contact, section: "contact" },
 ];
+const path = Astro.url.pathname.replace(/^\/en(?=\/|$)/, "").replace(/\/$/, "") || "/";
+const current = (href: string) => href !== "/" && !href.includes("#") && (path === href || path.startsWith(`${href}/`));
 ---
 
 <header class="site-header">
   <a class="brand" href="/">S. Savarimuthu</a>
-  <nav aria-label={w.nav.label}>
+  <nav class="desktop" aria-label={w.nav.label}>
     <ul>
-      {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      {
+        links.map((l) => (
+          <li>
+            <a href={l.href} data-section={l.section} aria-current={current(l.href) ? "page" : undefined}>
+              {l.label}
+            </a>
+          </li>
+        ))
+      }
+      <li><a class="cv" href="/cv" aria-current={current("/cv") ? "page" : undefined}>{w.nav.cv}</a></li>
       <li><a href={switchPath(Astro.url)} hreflang={w.other.lang} lang={w.other.lang} aria-label={w.other.label}>{w.other.short}</a></li>
     </ul>
   </nav>
+  <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-open>
+    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h12M2 11h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg>
+    {w.nav.menu}
+  </button>
 </header>
+
+<div class="menu-panel" id="site-menu" hidden data-menu>
+  <div class="menu-top">
+    <a class="menu-brand" href="/">S. Savarimuthu</a>
+    <button class="menu-close" type="button" data-menu-close>{w.nav.close}</button>
+  </div>
+  <nav aria-label={w.nav.label}>
+    <ul>
+      {links.map((l) => <li><a href={l.href} aria-current={current(l.href) ? "page" : undefined}>{l.label}</a></li>)}
+      <li><a href="/cv">{w.nav.cv}</a></li>
+    </ul>
+  </nav>
+  <a class="menu-lang" href={switchPath(Astro.url)} hreflang={w.other.lang} lang={w.other.lang}>{w.other.label}</a>
+</div>
+
+<script>
+  const panel = document.querySelector<HTMLElement>("[data-menu]");
+  const open = document.querySelector<HTMLButtonElement>("[data-menu-open]");
+  const close = document.querySelector<HTMLButtonElement>("[data-menu-close]");
+  if (panel && open && close) {
+    const setOpen = (value: boolean): void => {
+      panel.hidden = !value;
+      open.setAttribute("aria-expanded", String(value));
+      document.documentElement.classList.toggle("menu-open", value);
+      (value ? close : open).focus();
+    };
+    open.addEventListener("click", () => setOpen(true));
+    close.addEventListener("click", () => setOpen(false));
+    panel.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setOpen(false)));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !panel.hidden) setOpen(false);
+    });
+  }
+
+  // On the home page, the link of the section on screen is lit, as if the lamp pointed at it.
+  const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>(".site-header [data-section]"));
+  const sections = navLinks
+    .map((a) => document.getElementById(a.dataset.section!))
+    .filter((el): el is HTMLElement => el !== null);
+  if (sections.length > 0 && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          navLinks.forEach((a) => a.classList.toggle("is-lit", a.dataset.section === entry.target.id));
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    sections.forEach((s) => observer.observe(s));
+  }
+</script>
 
 <style>
   .site-header {
@@ -27,7 +95,6 @@ const links = [
     inset: 0 0 auto 0;
     z-index: 20;
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 8px 24px;
@@ -36,7 +103,8 @@ const links = [
     mix-blend-mode: difference;
     pointer-events: none;
   }
-  .site-header a {
+  .site-header a,
+  .site-header button {
     pointer-events: auto;
     text-decoration: none;
   }
@@ -47,22 +115,107 @@ const links = [
   }
   ul {
     display: flex;
-    flex-wrap: wrap;
-    gap: 6px clamp(16px, 2.6vw, 36px);
+    align-items: center;
+    gap: 6px clamp(16px, 2.4vw, 34px);
     margin: 0;
     padding: 0;
     list-style: none;
     font-size: 14px;
   }
-  nav a:hover {
-    text-decoration: underline;
+  .desktop a {
+    opacity: 0.72;
+    transition: opacity 0.3s var(--ease);
   }
-  @media (max-width: 560px) {
-    .brand {
+  .desktop a:hover,
+  .desktop a.is-lit,
+  .desktop a[aria-current="page"] {
+    opacity: 1;
+  }
+  .desktop a.is-lit,
+  .desktop a[aria-current="page"] {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+    text-decoration-thickness: 1px;
+  }
+  .desktop .cv {
+    opacity: 1;
+    padding: 5px 14px;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+  }
+  .menu-button {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    font: 400 14px/1 var(--sans);
+    color: inherit;
+    background: none;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .menu-panel {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding: calc(env(safe-area-inset-top, 0px) + 22px) var(--gutter) 40px;
+    background: var(--black);
+    overflow-y: auto;
+  }
+  .menu-panel[hidden] {
+    display: none;
+  }
+  .menu-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .menu-brand {
+    font-weight: 500;
+    font-size: 15px;
+    text-decoration: none;
+  }
+  .menu-close {
+    padding: 8px 16px;
+    font: 400 14px/1 var(--sans);
+    color: var(--ink);
+    background: none;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .menu-panel ul {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .menu-panel nav a {
+    font-family: var(--serif);
+    font-size: clamp(44px, 12vw, 72px);
+    line-height: 1.1;
+    text-decoration: none;
+  }
+  .menu-panel nav a[aria-current="page"] {
+    font-style: italic;
+  }
+  .menu-lang {
+    margin-top: auto;
+    font-size: 14px;
+    color: var(--ink-mute);
+  }
+  :global(html.menu-open) {
+    overflow: hidden;
+  }
+  @media (max-width: 860px) {
+    .desktop {
       display: none;
     }
-    .site-header {
-      justify-content: flex-start;
+    .menu-button {
+      display: inline-flex;
     }
   }
 </style>

@@ -112,7 +112,7 @@ function PairedList({ section, addLabel, empty }: { section: Paired; addLabel: s
 export function ExperiencesTab() {
   return (
     <section class="tab">
-      <p class="hint">Les expériences s'affichent dans la section Parcours du site et sur le CV, dans cet ordre. Glisse pour réordonner, clique pour modifier.</p>
+      <p class="hint">Les expériences s'affichent sur le site (accueil et page Expériences) et sur le CV, dans cet ordre. Glisse pour réordonner, clique pour modifier.</p>
       <PairedList section="experience" addLabel="+ Ajouter une expérience" empty={{ period: "", title: "", place: "", summary: "" }} />
     </section>
   );
@@ -127,7 +127,7 @@ export function HackathonsTab() {
   const edit = (i: number, values: Partial<CvHackathon>) => save(list.map((h, j) => (j === i ? { ...h, ...values } : h)));
   return (
     <section class="tab">
-      <p class="hint">Les hackathons apparaissent sur le CV, dans cet ordre. Un hackathon présenté comme projet (avec sa page) s'ajoute aussi dans l'onglet Projets.</p>
+      <p class="hint">Les hackathons apparaissent sur le site (accueil et page Hackathons) et sur le CV, dans cet ordre. Un hackathon présenté comme projet (avec sa page) s'ajoute aussi dans l'onglet Projets.</p>
       <div class="stack">
         <SortableList class="rows" onSort={(from, to) => save(move(list, from, to))}>
           {list.map((h, i) => (
@@ -140,6 +140,9 @@ export function HackathonsTab() {
                     <Field label="Résultat" value={h.result} onInput={(v) => edit(i, { result: v })} placeholder="Finaliste, Lauréat…" />
                     <Field label="Date" value={h.date} onInput={(v) => edit(i, { date: v })} placeholder="Nov. 2026" />
                     <Field label="Une phrase" value={h.line} area rows={2} onInput={(v) => edit(i, { line: v || undefined })} />
+                    <Field label="Lieu" value={h.place} onInput={(v) => edit(i, { place: v || undefined })} placeholder="Paris" />
+                    <Field label="Organisateurs" value={h.organizers} onInput={(v) => edit(i, { organizers: v || undefined })} />
+                    <Field label="Page projet (nom du fichier, optionnel)" value={h.project} onInput={(v) => edit(i, { project: v || undefined })} placeholder="eai-championship" />
                   </div>
                   <div class="col">
                     <p class="lang">English</p>
@@ -147,6 +150,7 @@ export function HackathonsTab() {
                     <Field label="Result" value={h.resultEn} onInput={(v) => edit(i, { resultEn: v || undefined })} />
                     <Field label="Date" value={h.dateEn} onInput={(v) => edit(i, { dateEn: v || undefined })} />
                     <Field label="One sentence" value={h.lineEn} area rows={2} onInput={(v) => edit(i, { lineEn: v || undefined })} />
+                    <Field label="Organizers" value={h.organizersEn} onInput={(v) => edit(i, { organizersEn: v || undefined })} />
                   </div>
                 </div>
                 <ConfirmButton

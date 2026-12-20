@@ -65,6 +65,10 @@ PFINDER_SITES_DIR=../PFinder/sites npm run demos   # public/templates/ et les ca
 
 Après une reconstruction, vérifiez l'absence de tiret cadratin dans `public/templates/` : les templates en contenaient.
 
+## Hackathons et expériences
+
+Les hackathons (accueil et page `/hackathons`) et les expériences (accueil, trois dernières, et page `/experiences`) viennent de `src/data/cv.json`, modifiable depuis le backoffice (`/admin`, onglets Hackathons et Expériences). Un hackathon peut renvoyer vers sa page projet avec le champ `project` (nom du fichier, par exemple `eai-championship`) : sa couverture sert alors de visuel. Un projet né d'un hackathon prend le type `Hackathon`.
+
 ## CV
 
 Le contenu du CV est dans `src/data/cv.json` : projets retenus (par leur slug), hackathons, expériences, formation, compétences, en français et en anglais. La même source alimente la section Parcours du site.

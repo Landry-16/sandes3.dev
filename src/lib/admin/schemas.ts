@@ -45,7 +45,7 @@ export const projectSchema = z
     title: z.string().min(1, "titre vide"),
     summary: z.string().min(1, "résumé vide"),
     year: z.number().int().min(2000).max(2100),
-    kind: z.enum(["École", "Personnel", "Freelance"]),
+    kind: z.enum(["École", "Personnel", "Freelance", "Hackathon"]),
     team: z.string().min(1, "équipe vide"),
     role: z.string().optional(),
     stack: z.array(z.string().min(1)).min(1, "au moins une technologie"),
@@ -89,7 +89,7 @@ export const cvSchema = z.object({
   projects: z.array(
     z.object({ slug: z.string().regex(SLUG), title: opt, titleEn: opt, tag: opt, tagEn: opt, stack: z.array(z.string()).optional(), line: opt, lineEn: opt }),
   ),
-  hackathons: z.array(z.object({ title: z.string().min(1), titleEn: opt, result: z.string(), resultEn: opt, date: z.string(), dateEn: opt, line: opt, lineEn: opt })),
+  hackathons: z.array(z.object({ title: z.string().min(1), titleEn: opt, result: z.string(), resultEn: opt, date: z.string(), dateEn: opt, line: opt, lineEn: opt, place: opt, organizers: opt, organizersEn: opt, project: opt })),
   fr: cvLang,
   en: cvLang,
 });

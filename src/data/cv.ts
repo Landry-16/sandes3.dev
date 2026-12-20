@@ -47,6 +47,11 @@ export interface CvHackathon {
   dateEn?: string;
   line?: string;
   lineEn?: string;
+  place?: string;
+  organizers?: string;
+  organizersEn?: string;
+  /** Slug of the project page that tells the hackathon in full, if any. */
+  project?: string;
 }
 
 export interface CvData {

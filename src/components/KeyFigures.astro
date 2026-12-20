@@ -1,0 +1,91 @@
+---
+import { cv, cvData } from "../data/cv";
+import { getVisibleProjects } from "../lib/projects";
+import { langOf, t } from "../lib/i18n";
+
+const lang = langOf(Astro.url);
+const w = t(Astro.url).brief;
+const projects = await getVisibleProjects();
+const figures = [
+  { value: String(cvData.hackathons?.length ?? 0), label: w.hackathons },
+  { value: String(projects.length), label: w.projects(projects.filter((p) => p.data.repo).length) },
+  { value: String(cv[lang].experience.length), label: w.experience },
+  { value: w.schoolValue, label: w.school },
+];
+---
+
+<section class="brief" aria-label={w.label}>
+  <ul class="wrap">
+    {
+      figures.map((f) => (
+        <li>
+          <span class="value" data-count={/^\d+$/.test(f.value) ? f.value : undefined}>{f.value}</span>
+          <span class="label">{f.label}</span>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<script>
+  // The numbers count up the first time they come on screen.
+  const values = Array.from(document.querySelectorAll<HTMLElement>("[data-count]"));
+  if (values.length && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const run = (el: HTMLElement): void => {
+      const target = Number(el.dataset.count);
+      const start = performance.now();
+      const step = (now: number): void => {
+        const k = Math.min(1, (now - start) / 900);
+        el.textContent = String(Math.round(target * (1 - Math.pow(1 - k, 3))));
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    const observer = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          observer.unobserve(entry.target);
+          run(entry.target as HTMLElement);
+        }),
+      { threshold: 0.6 },
+    );
+    values.forEach((el) => observer.observe(el));
+  }
+</script>
+
+<style>
+  .brief {
+    background: var(--black);
+    border-bottom: 1px solid var(--line);
+  }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 32px 48px;
+    margin: 0 auto;
+    padding-block: clamp(40px, 5vw, 72px);
+    list-style: none;
+  }
+  li {
+    display: grid;
+    gap: 6px;
+    align-content: start;
+  }
+  .value {
+    font-family: var(--serif);
+    font-size: clamp(56px, 7vw, 101px);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .label {
+    font-size: 14px;
+    color: var(--ink-mute);
+    max-width: 24ch;
+  }
+  @media (max-width: 760px) {
+    ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

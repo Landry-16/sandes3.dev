@@ -3,6 +3,8 @@ import Base from "../layouts/Base.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import Hero from "../components/Hero.astro";
 import Demos from "../components/Demos.astro";
+import KeyFigures from "../components/KeyFigures.astro";
+import Hackathons from "../components/Hackathons.astro";
 import FeaturedProjects from "../components/FeaturedProjects.astro";
 import Parcours from "../components/Parcours.astro";
 import Contact from "../components/Contact.astro";
@@ -35,9 +37,11 @@ const schema = [
   <SiteHeader />
   <main>
     <Hero />
-    <Demos />
+    <KeyFigures />
+    <Hackathons />
     <FeaturedProjects />
     <Parcours />
+    <Demos />
     <Contact />
   </main>
 </Base>

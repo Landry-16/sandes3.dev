@@ -8,8 +8,13 @@ const lang = langOf(Astro.url);
 const w = t(Astro.url).projects;
 
 const projects = await getVisibleProjects(lang);
-const kinds = ["École", "Personnel", "Freelance"] as const;
+const kinds = ["École", "Personnel", "Freelance", "Hackathon"] as const;
 const counts = Object.fromEntries(kinds.map((k) => [k, projects.filter((p) => p.data.kind === k).length]));
+/** The twelve technologies used by the most projects (at least two), most used first. */
+const techCount = new Map<string, number>();
+projects.forEach((p) => p.data.stack.forEach((s) => techCount.set(s, (techCount.get(s) ?? 0) + 1)));
+const techs = [...techCount.entries()].filter(([, n]) => n > 1).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 12).map(([s]) => s);
+const norm = (v: string) => v.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 ---
 
 <Page title={w.title} description={w.description}>
@@ -19,7 +24,18 @@ const counts = Object.fromEntries(kinds.map((k) => [k, projects.filter((p) => p.
       <p>{w.lede(projects.length)}</p>
     </header>
 
+    <div class="tools">
+      <label class="search">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.4" /><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" /></svg>
+        <span class="visually-hidden">{w.search}</span>
+        <input type="search" placeholder={w.search} data-search autocomplete="off" />
+        <kbd aria-hidden="true">/</kbd>
+      </label>
+      <p class="count" aria-live="polite" data-count>{w.count(projects.length)}</p>
+    </div>
+
     <div class="filters" role="group" aria-label={w.filter}>
+      <span class="filter-label">{w.type}</span>
       <button type="button" data-filter="all" aria-pressed="true">{w.all} ({projects.length})</button>
       {
         kinds
@@ -31,29 +47,98 @@ const counts = Object.fromEntries(kinds.map((k) => [k, projects.filter((p) => p.
           ))
       }
     </div>
+    <div class="filters techs" role="group" aria-label={w.tech}>
+      <span class="filter-label">{w.tech}</span>
+      {techs.map((tech) => <button type="button" data-tech={norm(tech)} aria-pressed="false">{tech}</button>)}
+    </div>
 
     <ul class="list">
       {
         projects.map((project) => (
-          <li data-kind={project.data.kind}>
+          <li
+            data-kind={project.data.kind}
+            data-stack={project.data.stack.map(norm).join("|")}
+            data-text={norm([project.data.title, project.data.summary, project.data.role ?? "", ...project.data.stack].join(" "))}
+          >
             <ProjectCard project={project} size="small" />
           </li>
         ))
       }
     </ul>
+    <p class="none" hidden data-none>
+      {w.none} <button type="button" data-reset>{w.reset}</button>
+    </p>
   </div>
 </Page>
 
 <script>
-  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-filter]"));
+  const norm = (v: string): string => v.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const kindButtons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-filter]"));
+  const techButtons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-tech]"));
   const items = Array.from(document.querySelectorAll<HTMLElement>("[data-kind]"));
-  buttons.forEach((button) =>
-    button.addEventListener("click", () => {
-      const filter = button.dataset.filter;
-      buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
-      items.forEach((item) => (item.hidden = filter !== "all" && item.dataset.kind !== filter));
+  const search = document.querySelector<HTMLInputElement>("[data-search]")!;
+  const count = document.querySelector<HTMLElement>("[data-count]")!;
+  const none = document.querySelector<HTMLElement>("[data-none]")!;
+  const words = count.textContent!.replace(/^\d+\s*/, "");
+  const one = document.documentElement.lang === "en" ? "1 project" : "1 projet";
+
+  let kind = "all";
+  const techs = new Set<string>();
+
+  const apply = (): void => {
+    const query = norm(search.value.trim());
+    let shown = 0;
+    items.forEach((item) => {
+      const stack = item.dataset.stack!.split("|");
+      const visible =
+        (kind === "all" || item.dataset.kind === kind) &&
+        [...techs].every((t) => stack.includes(t)) &&
+        (!query || query.split(/\s+/).every((q) => item.dataset.text!.includes(q)));
+      item.hidden = !visible;
+      if (visible) shown += 1;
+    });
+    count.textContent = shown === 1 ? one : `${shown} ${words}`;
+    none.hidden = shown > 0;
+    kindButtons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === kind)));
+    techButtons.forEach((b) => b.setAttribute("aria-pressed", String(techs.has(b.dataset.tech!))));
+    const params = new URLSearchParams();
+    if (kind !== "all") params.set("type", kind);
+    if (techs.size) params.set("tech", [...techs].join(","));
+    if (query) params.set("q", search.value.trim());
+    history.replaceState(null, "", params.size ? `?${params}` : location.pathname);
+  };
+
+  kindButtons.forEach((b) => b.addEventListener("click", () => ((kind = b.dataset.filter!), apply())));
+  techButtons.forEach((b) =>
+    b.addEventListener("click", () => {
+      const t = b.dataset.tech!;
+      if (techs.has(t)) techs.delete(t);
+      else techs.add(t);
+      apply();
     }),
   );
+  search.addEventListener("input", apply);
+  document.querySelector("[data-reset]")!.addEventListener("click", () => {
+    kind = "all";
+    techs.clear();
+    search.value = "";
+    apply();
+  });
+  // "/" jumps to the search field, Escape leaves it.
+  document.addEventListener("keydown", (e) => {
+    const target = e.target as HTMLElement;
+    if (e.key === "/" && !["INPUT", "TEXTAREA"].includes(target.tagName)) {
+      e.preventDefault();
+      search.focus();
+    } else if (e.key === "Escape" && target === search) search.blur();
+  });
+
+  // Filters can be shared as a link: /projects?type=Hackathon&tech=rust&q=rendu
+  const params = new URLSearchParams(location.search);
+  if (params.has("type")) kind = params.get("type")!;
+  params.get("tech")?.split(",").filter(Boolean).forEach((t) => techs.add(norm(t)));
+  if (params.has("q")) search.value = params.get("q")!;
+  if (params.size) apply();
 </script>
 
 <style>
@@ -73,11 +158,77 @@ const counts = Object.fromEntries(kinds.map((k) => [k, projects.filter((p) => p.
     color: var(--ink-mute);
     font-size: 15px;
   }
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 32px;
+    margin-bottom: 24px;
+  }
+  .search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: min(100%, 440px);
+    padding: 12px 18px;
+    color: var(--ink-mute);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    transition: border-color 0.3s var(--ease);
+  }
+  .search:focus-within {
+    border-color: var(--ink);
+  }
+  .search input {
+    flex: 1;
+    min-width: 0;
+    font: 400 14px/1.2 var(--sans);
+    color: var(--ink);
+    background: none;
+    border: 0;
+    outline: none;
+  }
+  .search input::placeholder {
+    color: var(--ink-mute);
+  }
+  kbd {
+    font: 400 12px/1 var(--sans);
+    padding: 3px 7px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+  }
+  .count {
+    margin: 0;
+    font-size: 14px;
+    color: var(--ink-mute);
+  }
   .filters {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 10px;
+    margin-bottom: 14px;
+  }
+  .techs {
     margin-bottom: clamp(48px, 6vw, 80px);
+  }
+  .filter-label {
+    min-width: 92px;
+    font-size: 12px;
+    color: var(--ink-mute);
+  }
+  .none {
+    color: var(--ink-mute);
+    font-size: 15px;
+  }
+  .none button {
+    font: 500 15px/1 var(--sans);
+    color: var(--ink);
+    background: none;
+    border: 0;
+    text-decoration: underline;
+    cursor: pointer;
   }
   .filters button {
     font: 400 14px/1 var(--sans);

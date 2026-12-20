@@ -1,0 +1,142 @@
+---
+import { Image } from "astro:assets";
+import type { Hackathon } from "../lib/hackathons";
+import { t } from "../lib/i18n";
+
+interface Props {
+  hackathon: Hackathon;
+}
+
+const { hackathon: h } = Astro.props;
+const w = t(Astro.url).hackathons;
+const cover = h.project?.data.cover;
+const meta = [h.date, h.place].filter(Boolean).join(" · ");
+---
+
+<article class="hackathon" data-glint>
+  <div class="visual">
+    {
+      cover ? (
+        <Image src={cover} alt={h.project?.data.coverAlt ?? ""} widths={[480, 720, 1080]} sizes="(max-width: 900px) 100vw, 50vw" />
+      ) : (
+        <span class="mark" aria-hidden="true">{h.title}</span>
+      )
+    }
+  </div>
+  <div class="body">
+    <p class="meta">
+      <span class="badge">
+        <svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1l1.6 3.9L13 5.3 9.7 8.1l1 4.4L7 10.2 3.3 12.5l1-4.4L1 5.3l4.4-.4L7 1z" fill="currentColor" /></svg>
+        {h.result}
+      </span>
+      {meta && <span>{meta}</span>}
+    </p>
+    <h3>{h.title}</h3>
+    {h.organizers && <p class="organizers">{w.organizers(h.organizers)}</p>}
+    {h.line && <p class="line">{h.line}</p>}
+    {
+      h.project && (
+        <p class="links">
+          <a href={`/projects/${h.project.id}`}>{w.story} ↗</a>
+          {h.project.data.repo && <a href={h.project.data.repo}>GitHub ↗</a>}
+        </p>
+      )
+    }
+  </div>
+</article>
+
+<style>
+  .hackathon {
+    --gx: 30%;
+    --gy: 0%;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: border-color 0.4s var(--ease);
+  }
+  .hackathon:hover {
+    border-color: rgba(242, 242, 239, 0.35);
+  }
+  .visual {
+    position: relative;
+    aspect-ratio: 16 / 8;
+    display: flex;
+    align-items: flex-end;
+    padding: 28px;
+    background: radial-gradient(ellipse at 50% 35%, #33332f, #0d0d0c 70%);
+    overflow: hidden;
+  }
+  .visual :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(0.35) brightness(0.85);
+    transition: filter 0.6s var(--ease), transform 0.8s var(--ease);
+  }
+  .hackathon:hover .visual :global(img) {
+    filter: none;
+    transform: scale(1.02);
+  }
+  .mark {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(40px, 5vw, 76px);
+    line-height: 0.95;
+    color: rgba(242, 242, 239, 0.86);
+  }
+  .body {
+    display: grid;
+    gap: 16px;
+    padding: 28px 32px 32px;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+    margin: 0;
+    font-size: 13px;
+    color: var(--ink-mute);
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px 6px 12px;
+    font-size: 13px;
+    color: var(--ink);
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    /* The lamp's reflection: follows the cursor over the card (see Hackathons.astro). */
+    background: radial-gradient(120px circle at var(--gx) var(--gy), rgba(242, 242, 239, 0.28), rgba(242, 242, 239, 0.03) 70%);
+  }
+  h3 {
+    font-size: clamp(32px, 3.4vw, 49px);
+    line-height: 1;
+  }
+  .organizers {
+    margin: 0;
+    font-size: 14px;
+    color: var(--ink-mute);
+  }
+  .line {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #c9c9c4;
+    max-width: 60ch;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    margin: 4px 0 0;
+    font-size: 14px;
+    font-weight: 500;
+  }
+</style>

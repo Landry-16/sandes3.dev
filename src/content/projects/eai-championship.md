@@ -2,7 +2,7 @@
 title: European AI Championship Paris
 summary: "Un hackathon de 21 heures sur la confiance dans l'IA, organisé avec Meta et le CISPA : localiser un watermark dans des images."
 year: 2026
-kind: Personnel
+kind: Hackathon
 team: En équipe
 role: Piste watermark et organisation de l'équipe
 stack: [Python, PyTorch, Slurm, JURECA]

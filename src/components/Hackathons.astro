@@ -1,0 +1,91 @@
+---
+import HackathonCard from "./HackathonCard.astro";
+import { getHackathons } from "../lib/hackathons";
+import { langOf, t } from "../lib/i18n";
+
+interface Props {
+  /** On the home page the section has a heading with a link to the full page. */
+  page?: boolean;
+}
+
+const { page = false } = Astro.props;
+const w = t(Astro.url).hackathons;
+const hackathons = await getHackathons(langOf(Astro.url));
+const Heading = page ? "h1" : "h2";
+---
+
+<section class:list={["hackathons", { "is-page": page }]} id="hackathons" aria-labelledby="hackathons-title">
+  <div class="wrap">
+    <header class="head">
+      <Heading id="hackathons-title">{w.title}</Heading>
+      <div class="aside">
+        <p>{w.lede(hackathons.length)}</p>
+        {!page && <a class="all" href="/hackathons">{w.all}</a>}
+      </div>
+    </header>
+    <div class="cards">
+      {hackathons.map((h) => <HackathonCard hackathon={h} />)}
+    </div>
+  </div>
+</section>
+
+<script>
+  // The finalist badge catches the lamp: its highlight follows the cursor over the card.
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.querySelectorAll<HTMLElement>("[data-glint]").forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
+        const badge = card.querySelector<HTMLElement>(".badge");
+        if (!badge) return;
+        const r = badge.getBoundingClientRect();
+        card.style.setProperty("--gx", `${e.clientX - r.left}px`);
+        card.style.setProperty("--gy", `${e.clientY - r.top}px`);
+      });
+    });
+  }
+</script>
+
+<style>
+  .hackathons {
+    padding-block: clamp(96px, 12vw, 160px) clamp(64px, 8vw, 120px);
+    background: var(--black);
+  }
+  .is-page {
+    padding-block: 0;
+    background: none;
+  }
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px 48px;
+    margin-bottom: clamp(48px, 6vw, 88px);
+  }
+  h1,
+  h2 {
+    font-size: clamp(88px, 13vw, 200px);
+  }
+  .is-page h1 {
+    font-size: clamp(64px, 10vw, 160px);
+  }
+  .aside {
+    display: grid;
+    gap: 14px;
+    max-width: 360px;
+    color: var(--ink-mute);
+    font-size: 15px;
+  }
+  .aside p {
+    margin: 0;
+  }
+  .all {
+    justify-self: start;
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr));
+    gap: clamp(24px, 3vw, 48px);
+  }
+</style>

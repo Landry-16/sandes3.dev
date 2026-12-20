@@ -13,7 +13,7 @@ const projects = defineCollection({
       title: z.string(),
       summary: z.string(),
       year: z.number().int(),
-      kind: z.enum(["École", "Personnel", "Freelance"]),
+      kind: z.enum(["École", "Personnel", "Freelance", "Hackathon"]),
       team: z.string(),
       /** What Sandes did on the project, shown on its card. */
       role: z.string().optional(),
