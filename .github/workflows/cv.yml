@@ -1,0 +1,48 @@
+name: CV
+
+# Prints the CVs again (PDF and preview images) whenever their content changes on main,
+# for example after a publication from the backoffice, then commits the result.
+# Vercel deploys that commit like any other.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/data/cv.json"
+      - "src/content/projects/**"
+      - "src/content/projects-en/**"
+      - "scripts/cv/**"
+      - "scripts/build-cv.mjs"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cv
+  cancel-in-progress: true
+
+jobs:
+  print:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - run: npx playwright install --with-deps chromium
+      - run: npm run cv
+      - name: Commit the new CVs
+        run: |
+          if git diff --quiet -- public src/assets/cv; then
+            echo "The CVs did not change."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/cv-sandes-savarimuthu.pdf public/cv-sandes-savarimuthu-en.pdf src/assets/cv
+          git commit -m "Imprime le CV à jour"
+          git push

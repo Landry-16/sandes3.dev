@@ -1,10 +1,8 @@
 ---
 /**
  * The CV as a PDF, shown as an image of its page so it reads the same on every browser, phone
- * included, with the PDF to download or open. French: the PDF supplied as is, its image
- * src/assets/cv/page-1.png to render again when it changes
- * (pdftoppm -r 220 -png public/cv-sandes-savarimuthu.pdf src/assets/cv/page).
- * English: both come from npm run cv:en.
+ * included, with the PDF to download or open. Both PDFs and their images
+ * (src/assets/cv/page-1.png, page-en.png) come from src/data/cv.json through npm run cv.
  */
 import { Image } from "astro:assets";
 import Page from "../layouts/Page.astro";

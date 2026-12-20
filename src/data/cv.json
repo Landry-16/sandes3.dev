@@ -1,0 +1,290 @@
+{
+  "projects": [
+    {
+      "slug": "dreamlee",
+      "title": "Dreamlee, bureau d'écriture tout-en-un",
+      "titleEn": "Dreamlee, an all-in-one writing desk",
+      "tag": "En cours",
+      "tagEn": "In progress",
+      "stack": [
+        "Tauri 2",
+        "React",
+        "Rust"
+      ],
+      "line": "De l'idée au manuscrit exporté : application de bureau pour auteurs.",
+      "lineEn": "From the first idea to the exported manuscript: a desktop app for authors."
+    },
+    {
+      "slug": "landry",
+      "title": "Landry, lanceur clavier",
+      "titleEn": "Landry, a keyboard launcher",
+      "tag": "En cours",
+      "tagEn": "In progress",
+      "stack": [
+        "Rust",
+        "Tauri 2",
+        "Svelte 5"
+      ],
+      "line": "Un raccourci ouvre une barre pour lancer, calculer, convertir ou noter, sous Linux et Windows.",
+      "lineEn": "One shortcut opens a bar to launch, calculate, convert or take notes, on Linux and Windows."
+    },
+    {
+      "slug": "nacre",
+      "title": "Nacre, site d'un studio web indépendant",
+      "titleEn": "Nacre, website of an independent web studio",
+      "tag": "Site",
+      "tagEn": "Website",
+      "stack": [
+        "Astro",
+        "TypeScript",
+        "GSAP"
+      ],
+      "line": "Rejoue la fabrication d'un site client au défilement et compose le devis en direct.",
+      "lineEn": "Replays the making of a client website as you scroll and builds the quote live."
+    },
+    {
+      "slug": "nocturne",
+      "title": "Nocturne au Petit Palais",
+      "titleEn": "Nocturne at the Petit Palais",
+      "tag": "3D",
+      "tagEn": "3D",
+      "stack": [
+        "TypeScript",
+        "Three.js",
+        "WebGL"
+      ],
+      "line": "Visite nocturne en 3D de quatre salles et douze tableaux, pilotée par le défilement.",
+      "lineEn": "A night-time 3D tour of four rooms and twelve paintings, driven by scrolling."
+    },
+    {
+      "slug": "ecaille",
+      "title": "Maison Écaille",
+      "titleEn": "Maison Écaille",
+      "tag": "Site",
+      "tagEn": "Website",
+      "stack": [
+        "Astro",
+        "TypeScript",
+        "GSAP"
+      ],
+      "line": "Page de parfum immersive où un serpent traverse le site pendant le défilement.",
+      "lineEn": "An immersive perfume page where a snake crosses the site as you scroll."
+    },
+    {
+      "slug": "path-tracer",
+      "title": "Path tracer",
+      "titleEn": "Path tracer",
+      "tag": "Moteur de rendu",
+      "tagEn": "Renderer",
+      "stack": [
+        "C++17",
+        "CMake",
+        "SFML",
+        "TypeScript",
+        "WebGL2"
+      ],
+      "line": "Moteur de rendu physique : deux intégrateurs, une BVH, des plugins chargés à l'exécution, et une version WebGL2 qui éclaire mon portfolio.",
+      "lineEn": "A physically based renderer: two integrators, a BVH, plugins loaded at runtime, and a WebGL2 version that lights up my portfolio."
+    }
+  ],
+  "hackathons": [
+    {
+      "title": "European AI Championship Paris",
+      "titleEn": "European AI Championship Paris",
+      "result": "Finaliste",
+      "resultEn": "Finalist",
+      "date": "Nov. 2026",
+      "dateEn": "Nov. 2026",
+      "line": "21 h avec Meta et le CISPA : localiser un watermark dans des images (PyTorch, supercalculateur JURECA).",
+      "lineEn": "21 hours with Meta and CISPA: locating a watermark in images (PyTorch, JURECA supercomputer)."
+    },
+    {
+      "title": "Paris AI Hackathon, Cybersecurity Edition",
+      "titleEn": "Paris AI Hackathon, Cybersecurity Edition",
+      "result": "Finaliste",
+      "resultEn": "Finalist",
+      "date": "Déc. 2026",
+      "dateEn": "Dec. 2026",
+      "line": "Hackathon IA et sécurité en équipe, red team contre blue team.",
+      "lineEn": "AI and security team hackathon, red team against blue team."
+    }
+  ],
+  "fr": {
+    "role": "DÉVELOPPEUR FULL STACK",
+    "goal": "Stage de 6 mois, à partir de fin mars 2027",
+    "summary": "Développeur full stack en 3e année à Epitech Paris. **2 stages en entreprise** (Danone, AP-HP), un travail freelance de création de sites clients, de la maquette à la mise en ligne, **finaliste de deux hackathons IA** et **plus de 20 projets présentés** sur mon portfolio. Je cherche un stage de 6 mois à partir de fin mars 2027 pour travailler sur des produits web au sein d'une équipe.",
+    "experience": [
+      {
+        "period": "Depuis 2026",
+        "title": "Développeur web freelance",
+        "place": "Indépendant, Paris",
+        "summary": "Création de sites vitrines pour des commerces de proximité : devis, maquette sur mesure ou à partir de modèles, remise du code et du mode d'emploi, puis hébergement et maintenance.",
+        "details": [
+          "Sites sans bandeau de cookies, avec horaires d'ouverture en direct et mentions légales générées.",
+          "Conception de P-Finder, outil interne de prospection, de devis et de suivi de projets clients."
+        ]
+      },
+      {
+        "period": "Depuis mars 2026",
+        "title": "Assistant technique et pédagogique",
+        "place": "Epitech Paris",
+        "summary": "Suivi technique des projets d'étudiants de 1re et 2e année en C, C++ et Python.",
+        "details": [
+          "Évaluation des projets et animation des soutenances."
+        ]
+      },
+      {
+        "period": "Sept. à déc. 2025",
+        "title": "Stagiaire développeur polyvalent",
+        "place": "Danone",
+        "summary": "Développement en ABAP et intégration MuleSoft sur des projets concrets.",
+        "details": [
+          "IA générative en Python et automatisation de processus avec Power Platform."
+        ]
+      },
+      {
+        "period": "Juil. à sept. 2025",
+        "title": "Stagiaire, équipe informatique",
+        "place": "AP-HP, hôpital Robert-Debré",
+        "summary": "Automatisation de tâches de gestion dans l'Active Directory.",
+        "details": [
+          "Conception et implémentation d'outils d'inventaire et de gestion du parc informatique."
+        ]
+      }
+    ],
+    "education": [
+      {
+        "period": "2024 à 2029",
+        "title": "Programme Grande École",
+        "place": "Epitech Paris",
+        "summary": "Pédagogie par projets en équipe : programmation système en C, C++ orienté objet, réseau, algorithmique, web et intelligence artificielle. Actuellement en 3e année."
+      }
+    ],
+    "associative": [
+      {
+        "period": "Depuis mars 2026",
+        "title": "PULSE, BDE",
+        "place": "Epitech Paris",
+        "summary": "Membre, ancien secrétaire."
+      },
+      {
+        "period": "Depuis janv. 2026",
+        "title": "Programme Buddies",
+        "place": "Epitech Paris",
+        "summary": "Accompagnement d'étudiants internationaux en échange."
+      }
+    ],
+    "skills": [
+      {
+        "label": "Langages",
+        "value": "TypeScript, Python, Rust, C, C++, Go"
+      },
+      {
+        "label": "Web",
+        "value": "React, Next.js, Astro, HTML, CSS, WebGL, Three.js, GSAP"
+      },
+      {
+        "label": "Données et outils",
+        "value": "Supabase, Docker, Git, Vercel, CMake, Figma"
+      },
+      {
+        "label": "IA et méthode",
+        "value": "Prompt engineering, Claude, MCP, PyTorch, IA générative"
+      },
+      {
+        "label": "Langues",
+        "value": "Français et anglais, bilingue"
+      }
+    ],
+    "interests": "Littérature, écriture, biologie et biotechnologies."
+  },
+  "en": {
+    "role": "FULL STACK DEVELOPER",
+    "goal": "6-month internship, starting late March 2027",
+    "summary": "Full stack developer in my third year at Epitech Paris. **2 company internships** (Danone, AP-HP), freelance work building client websites from mock-up to launch, **finalist in two AI hackathons** and **over 20 projects shown** on my portfolio. I am looking for a 6-month internship starting late March 2027 to work on web products within a team.",
+    "experience": [
+      {
+        "period": "Since 2026",
+        "title": "Freelance web developer",
+        "place": "Self-employed, Paris",
+        "summary": "Showcase websites for local businesses: quote, custom or template-based mock-up, hand-over of the code and user guide, then hosting and maintenance.",
+        "details": [
+          "Websites with no cookie banner, live opening hours and generated legal notices.",
+          "Built P-Finder, an in-house tool for prospecting, quotes and client project tracking."
+        ]
+      },
+      {
+        "period": "Since March 2026",
+        "title": "Technical and teaching assistant",
+        "place": "Epitech Paris",
+        "summary": "Technical follow-up of first and second year students' projects in C, C++ and Python.",
+        "details": [
+          "Project reviews and running project defences."
+        ]
+      },
+      {
+        "period": "Sept. to Dec. 2025",
+        "title": "Software developer intern",
+        "place": "Danone",
+        "summary": "ABAP development and MuleSoft integration on real projects.",
+        "details": [
+          "Generative AI in Python and process automation with Power Platform."
+        ]
+      },
+      {
+        "period": "July to Sept. 2025",
+        "title": "Intern, IT team",
+        "place": "AP-HP, Robert-Debré hospital",
+        "summary": "Automation of management tasks in Active Directory.",
+        "details": [
+          "Designed and built inventory and IT asset management tools."
+        ]
+      }
+    ],
+    "education": [
+      {
+        "period": "2024 to 2029",
+        "title": "Programme Grande École (Master's level)",
+        "place": "Epitech Paris",
+        "summary": "Team project-based learning: systems programming in C, object-oriented C++, networking, algorithms, web and artificial intelligence. Currently in third year."
+      }
+    ],
+    "associative": [
+      {
+        "period": "Since March 2026",
+        "title": "PULSE, student union",
+        "place": "Epitech Paris",
+        "summary": "Member, former secretary."
+      },
+      {
+        "period": "Since Jan. 2026",
+        "title": "Buddies programme",
+        "place": "Epitech Paris",
+        "summary": "Helping international exchange students settle in."
+      }
+    ],
+    "skills": [
+      {
+        "label": "Languages",
+        "value": "TypeScript, Python, Rust, C, C++, Go"
+      },
+      {
+        "label": "Web",
+        "value": "React, Next.js, Astro, HTML, CSS, WebGL, Three.js, GSAP"
+      },
+      {
+        "label": "Data and tools",
+        "value": "Supabase, Docker, Git, Vercel, CMake, Figma"
+      },
+      {
+        "label": "AI and method",
+        "value": "Prompt engineering, Claude, MCP, PyTorch, generative AI"
+      },
+      {
+        "label": "Spoken languages",
+        "value": "French and English, bilingual"
+      }
+    ],
+    "interests": "Literature, writing, biology and biotechnology."
+  }
+}

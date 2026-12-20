@@ -27,8 +27,8 @@ export const profileEn = {
   links: { ...profile.links, nacre: "https://nacre.sandess.dev/en/", nacreQuote: "https://nacre.sandess.dev/en/contact/" },
 };
 
-/** The CV supplied as a PDF: "Voir le CV en ligne" shows it, the download buttons serve it. */
+/** The French CV, printed from src/data/cv.json (npm run cv): "Voir le CV en ligne" shows it, the download buttons serve it. */
 export const cvFile = "/cv-sandes-savarimuthu.pdf";
 
-/** The English CV, printed from scripts/cv/cv-en.html (npm run cv:en). */
+/** The English CV, printed from the same file. */
 export const cvFileEn = "/cv-sandes-savarimuthu-en.pdf";
