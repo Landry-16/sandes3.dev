@@ -14,6 +14,7 @@ gallery:
   - src: ../../assets/projects/area/run.jpg
     alt: "Le détail d'une exécution échouée : Discord a refusé le message, la réaction suivante reste en attente"
 order: 15
+featured: true
 ---
 
 AREA relie des services entre eux, à la manière d'IFTTT ou Zapier : une issue GitHub ouverte (l'Action) peut envoyer un message Discord (la REAction). Un workflow est un graphe versionné, exécuté nœud par nœud.

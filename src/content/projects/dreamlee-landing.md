@@ -18,7 +18,6 @@ gallery:
     alt: Le tableau de liège qui relie personnages, lieux et objets
   - src: ../../assets/projects/dreamlee-landing/dreamlee-landing3.jpg
     alt: Le générateur de cartes pour donner vie à votre monde
-featured: true
 order: 5
 ---
 

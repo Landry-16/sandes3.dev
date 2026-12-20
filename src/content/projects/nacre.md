@@ -23,8 +23,8 @@ gallery:
     alt: Les modèles en thème nacre noire
   - src: ../../assets/projects/nacre/mobile.jpg
     alt: L'ouverture du site sur téléphone
-featured: true
 order: 3
+featured: true
 ---
 
 Nacre est le nom de mon activité de freelance : des sites vitrines clairs et rapides pour les indépendants de conseil et de services. Le site doit vendre sans discours, en montrant le travail et en affichant ses prix.

@@ -15,6 +15,7 @@ gallery:
   - src: ../../assets/projects/my-torch/tailles.jpg
     alt: "Courbes d'entraînement des réseaux small, medium et large"
 order: 16
+featured: true
 ---
 
 Pour chaque échiquier en notation FEN, l'analyseur répond `Nothing`, `Check` ou `Checkmate`, avec la couleur. Aucune bibliothèque d'apprentissage : la propagation, les gradients et les optimiseurs sont écrits à la main.

@@ -17,6 +17,7 @@ gallery:
   - src: ../../assets/projects/amers/parcours.jpg
     alt: "Le rituel de lecture : la porte fermée du chapitre, le ressenti, puis le dépôt d'un amer"
 order: 19
+featured: true
 ---
 
 On laisse des « amers » (une note, une citation, une prédiction, une photo) à l'endroit du livre où l'on s'est arrêté. Ceux des autres ne s'ouvrent qu'une fois qu'on a lu jusque-là.

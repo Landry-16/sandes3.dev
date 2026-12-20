@@ -13,6 +13,7 @@ gallery:
   - src: ../../assets/projects/sensai/terminal.jpg
     alt: "Une session sensai chat dans le terminal, avec le décompte des tokens à chaque réponse"
 order: 17
+featured: true
 ---
 
 SENSAI discute en streaming dans le terminal avec un modèle local. Chaque appel passe directement par l'API HTTP d'Ollama, sans LangChain ni équivalent.
