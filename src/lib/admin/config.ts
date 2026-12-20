@@ -21,6 +21,18 @@ export const config = {
   local: import.meta.env.DEV && read("ADMIN_LOCAL") === "1",
 };
 
+/**
+ * Public address of the site. On Vercel the request URL Astro sees says "localhost", so it can't be
+ * used for the OAuth callback or the Origin check: the site URL (astro.config, SITE_URL) is used
+ * instead, or ADMIN_ORIGIN (for a preview deployment, say). In development, the dev server's own URL.
+ */
+export function publicOrigin(requestUrl: URL): string {
+  const fixed = read("ADMIN_ORIGIN");
+  if (fixed) return new URL(fixed).origin;
+  if (import.meta.env.DEV) return requestUrl.origin;
+  return new URL(import.meta.env.SITE ?? "https://sandess.dev").origin;
+}
+
 export function missingSettings(): string[] {
   if (config.local) return [];
   const required = { ADMIN_GITHUB_CLIENT_ID: config.clientId, ADMIN_GITHUB_CLIENT_SECRET: config.clientSecret, ADMIN_GITHUB_TOKEN: config.token, ADMIN_SESSION_SECRET: config.sessionSecret };

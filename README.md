@@ -93,6 +93,7 @@ Seules les routes `src/pages/api/admin/*` tournent sur des fonctions Vercel, tou
 | `ADMIN_SESSION_SECRET` | 32 caractères aléatoires ou plus (`openssl rand -base64 48`) |
 | `ADMIN_GITHUB_ID` | facultatif, `180943498` par défaut (seul compte autorisé) |
 | `ADMIN_REPO`, `ADMIN_BRANCH` | facultatifs, `Landry-16/sandes3.dev` et `main` par défaut |
+| `ADMIN_ORIGIN` | facultatif, adresse publique du site (`https://sandess.dev` par défaut, via `SITE_URL`) |
 
 La connexion passe par GitHub ; seul le compte dont l'identifiant numérique est `ADMIN_GITHUB_ID` obtient une session (cookie signé, 8 h). Le jeton d'écriture ne quitte jamais le serveur.
 

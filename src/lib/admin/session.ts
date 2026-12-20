@@ -4,7 +4,7 @@
  */
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import type { APIContext, AstroCookieSetOptions } from "astro";
-import { config, missingSettings } from "./config";
+import { config, missingSettings, publicOrigin } from "./config";
 
 export interface Session {
   id: number;
@@ -67,7 +67,7 @@ export function guard(context: APIContext, { write = false } = {}): Session | Re
   if (!session) return json({ error: "Session expirée, reconnecte-toi." }, 401);
   if (write) {
     const origin = context.request.headers.get("origin");
-    if (origin !== context.url.origin) return json({ error: "Origine refusée." }, 403);
+    if (origin !== publicOrigin(context.url)) return json({ error: "Origine refusée." }, 403);
     if (!context.request.headers.get("content-type")?.startsWith("application/json")) return json({ error: "JSON attendu." }, 415);
   }
   return session;
