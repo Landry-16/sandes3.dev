@@ -6,7 +6,7 @@ kind: Freelance
 team: Solo
 stack: [Next.js, TypeScript, Supabase, Drizzle, Astro]
 status: En cours
-order: 8
+order: 17
 ---
 
 P-Finder trouve les commerces de proximité qui n'ont pas de site, les trie, prépare les sessions d'appel avec des scripts, génère les devis en PDF et suit chaque projet client (nom de domaine, hébergement, livraison).

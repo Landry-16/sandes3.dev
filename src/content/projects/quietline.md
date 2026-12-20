@@ -7,7 +7,7 @@ team: Équipe
 stack: [Node.js, Express, JavaScript]
 repo: https://github.com/Landry-16/QuietLine
 visible: false
-order: 20
+order: 24
 ---
 
 Les étudiants indiquent leur humeur et leur niveau de stress sans créer de compte, et reçoivent aussitôt des ressources adaptées. Un tableau de bord agrégé aide les équipes pédagogiques à suivre les tendances sans collecter d'identité.

@@ -6,7 +6,7 @@ kind: École
 team: Équipe de 3
 stack: [C, TCP, poll(2)]
 featured: false
-order: 7
+order: 16
 ---
 
 Un clone de messagerie d'équipe : équipes, canaux, fils de discussion et messages privés. Le serveur gère tous les clients dans un seul processus avec `poll(2)`, sans threads ni `fork`.

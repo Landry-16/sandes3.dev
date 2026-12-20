@@ -12,7 +12,7 @@ coverAlt: "Schéma de SENSAI : le terminal, l'interface web et l'API passent par
 gallery:
   - src: ../../assets/projects/sensai/terminal.jpg
     alt: "Une session sensai chat dans le terminal, avec le décompte des tokens à chaque réponse"
-order: 17
+order: 4
 featured: true
 ---
 

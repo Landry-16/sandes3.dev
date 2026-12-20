@@ -9,7 +9,7 @@ stack: [Python, PyTorch, Slurm, JURECA]
 repo: https://github.com/Landry-16/hackaton_meta_20-11-2026
 cover: ../../assets/projects/eai-championship/cover.jpg
 coverAlt: "Trois images du jeu de validation, chacune avec la zone marquée par le watermark mise en évidence"
-order: 23
+order: 27
 ---
 
 L'étape parisienne du championnat européen d'IA, menée par le CISPA avec PoC Innovation, Meta et Epitech. Trois défis sur la confiance dans les systèmes d'IA : l'oubli machine, l'égalité de modèles servis par une API et la provenance des contenus.

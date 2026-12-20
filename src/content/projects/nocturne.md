@@ -24,7 +24,7 @@ gallery:
   - src: ../../assets/projects/nocturne/mobile.jpg
     alt: La galerie sur téléphone, avec le parcours en bas de l'écran
 featured: true
-order: 4
+order: 7
 ---
 
 <video src="/projects/nocturne/visite.mp4" poster="/projects/nocturne/visite.jpg" width="1280" height="720" controls muted loop playsinline preload="none" style="width: 100%; height: auto; border-radius: 4px;" aria-label="Vidéo : de l'écran d'accueil à la deuxième salle, puis l'ouverture d'un tableau en vue rapprochée"></video>

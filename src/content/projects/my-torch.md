@@ -14,7 +14,7 @@ gallery:
     alt: "Matrice de confusion du grand réseau sur le jeu de test"
   - src: ../../assets/projects/my-torch/tailles.jpg
     alt: "Courbes d'entraînement des réseaux small, medium et large"
-order: 16
+order: 5
 featured: true
 ---
 

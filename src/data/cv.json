@@ -57,20 +57,6 @@
       "lineEn": "A night-time 3D tour of four rooms and twelve paintings, driven by scrolling."
     },
     {
-      "slug": "ecaille",
-      "title": "Maison Écaille",
-      "titleEn": "Maison Écaille",
-      "tag": "Site",
-      "tagEn": "Website",
-      "stack": [
-        "Astro",
-        "TypeScript",
-        "GSAP"
-      ],
-      "line": "Page de parfum immersive où un serpent traverse le site pendant le défilement.",
-      "lineEn": "An immersive perfume page where a snake crosses the site as you scroll."
-    },
-    {
       "slug": "path-tracer",
       "title": "Path tracer",
       "titleEn": "Path tracer",

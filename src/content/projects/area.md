@@ -13,7 +13,7 @@ coverAlt: "Trois écrans de l'app Android AREA : la liste des workflows en clair
 gallery:
   - src: ../../assets/projects/area/run.jpg
     alt: "Le détail d'une exécution échouée : Discord a refusé le message, la réaction suivante reste en attente"
-order: 15
+order: 3
 featured: true
 ---
 

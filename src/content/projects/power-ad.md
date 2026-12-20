@@ -9,7 +9,7 @@ cover: ../../assets/projects/power-ad/power-ad.jpg
 coverAlt: Page d'acceuil d'active directory moderne
 status: En cours
 featured: false
-order: 5
+order: 13
 ---
 
 Destiné aux hôpitaux, dont les équipes gèrent les comptes et les groupes Active Directory avec la console ADUC, lente et peu adaptée aux opérations en masse. Power AD propose une interface moderne pour rechercher, comparer et gérer les groupes.

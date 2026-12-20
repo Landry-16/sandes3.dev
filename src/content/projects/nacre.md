@@ -23,7 +23,7 @@ gallery:
     alt: Les modèles en thème nacre noire
   - src: ../../assets/projects/nacre/mobile.jpg
     alt: L'ouverture du site sur téléphone
-order: 3
+order: 6
 featured: true
 ---
 

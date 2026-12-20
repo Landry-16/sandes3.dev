@@ -5,9 +5,8 @@ year: 2026
 kind: École
 team: Équipe Epitech
 stack: [C++, FFT, WAV]
-order: 11
+order: 21
 visible: false
-
 ---
 
 Trois modes : afficher les fréquences dominantes d'un fichier WAV, cacher un message dans un fichier audio, et retrouver ce message. La transformée de Fourier est implémentée deux fois, en DFT directe puis en FFT.

@@ -14,7 +14,7 @@ coverAlt: "Le tableau de bord d'Orbit : les projets en orbite selon leur étape"
 gallery:
   - src: ../../assets/projects/orbit/workflows.jpg
     alt: "La page Workflows d'Orbit avec le workflow Clôture vérifiée et ses étapes"
-order: 21
+order: 25
 ---
 
 Le parcours principal : je crée un projet, Orbit crée le dépôt GitHub. À la fin, je dépose mes preuves (captures, vidéo, lien), Orbit rédige un brouillon de post LinkedIn avec une IA locale, je valide, puis il écrit la fiche portfolio et propose une entrée de CV.

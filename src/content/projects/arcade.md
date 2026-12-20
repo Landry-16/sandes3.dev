@@ -18,7 +18,7 @@ gallery:
   - src: ../../assets/projects/arcade/arcade5.jpg
     alt: lib graphique ncurses externe
 
-order: 7
+order: 15
 ---
 
 Projet de deuxième année en C++20. Les jeux (Snake, Centipede) comme les bibliothèques graphiques (ncurses, SFML, SDL2) sont des bibliothèques partagées découvertes et chargées pendant l'exécution avec `dlopen`.

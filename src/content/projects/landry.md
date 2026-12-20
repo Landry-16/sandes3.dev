@@ -15,7 +15,7 @@ coverAlt: La barre Landry en mode Agir, avec un minuteur de 10 minutes et la vou
 gallery:
   - src: ../../assets/projects/landry/barre.png
     alt: "La barre Landry avec la recherche « rose » : applications, fichiers et notes, et l'aperçu du résultat à droite"
-order: 5
+order: 12
 featured: true
 ---
 

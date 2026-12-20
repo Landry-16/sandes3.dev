@@ -11,7 +11,7 @@ coverAlt: Carte de chaleur des capteurs de distance de la voiture
 gallery:
   - src: ../../assets/projects/robocar/loss-curve.jpg
     alt: Courbe d'apprentissage du modèle
-order: 12
+order: 22
 visible: false
 ---
 

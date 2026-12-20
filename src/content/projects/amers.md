@@ -16,7 +16,7 @@ coverAlt: "Trois écrans de la PWA Amers : l'accueil du club, le chapitre du jou
 gallery:
   - src: ../../assets/projects/amers/parcours.jpg
     alt: "Le rituel de lecture : la porte fermée du chapitre, le ressenti, puis le dépôt d'un amer"
-order: 19
+order: 2
 featured: true
 ---
 

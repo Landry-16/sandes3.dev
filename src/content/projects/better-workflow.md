@@ -18,7 +18,7 @@ gallery:
     alt: "Le cockpit d'un projet : premiers pas, brief publié et chat principal"
   - src: ../../assets/projects/better-workflow/fil.jpg
     alt: "Le fil d'une tâche, où l'équipe échange avec son responsable"
-order: 22
+order: 26
 ---
 
 Né après le championnat européen d'IA de Paris. Le lead publie le brief et les décisions, chaque tâche a son fil et son agent, et le projet continue quand le lead change ou qu'un agent atteint sa limite.

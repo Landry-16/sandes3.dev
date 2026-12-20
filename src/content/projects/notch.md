@@ -7,7 +7,7 @@ team: Solo
 role: Conception et développement
 stack: [Swift, SwiftUI, AppKit]
 repo: https://github.com/Landry-16/landry_notch
-order: 18
+order: 11
 ---
 
 On survole l'encoche et elle s'ouvre en un petit hub. Le volume, la luminosité, la charge et les minuteurs s'affichent autour d'elle comme des activités en direct.

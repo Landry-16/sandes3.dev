@@ -17,7 +17,7 @@ gallery:
   - src: ../../assets/projects/landry-landing-page/mobile.png
     alt: La page sur téléphone, avec le titre, la barre de démo et le bouton de téléchargement
 featured: false
-order: 14
+order: 23
 ---
 
 <video src="/projects/landry-landing-page/scroll.mp4" poster="/projects/landry-landing-page/scroll.jpg" width="1280" height="720" controls muted loop playsinline preload="none" style="width: 100%; height: auto; border-radius: 4px;" aria-label="Vidéo : défilement de la landing page Landry, de l'accueil jusqu'au bas de la page"></video>
