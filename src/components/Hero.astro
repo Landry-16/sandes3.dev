@@ -12,6 +12,13 @@ const w = t(Astro.url).hero;
   <Image class="poster" src={poster} alt={w.posterAlt} widths={[640, 1280, 1920]} sizes="100vw" loading="eager" fetchpriority="high" />
   <canvas class="scene" data-hero-canvas aria-hidden="true"></canvas>
   <div class="shade" aria-hidden="true"></div>
+  <div class="goth-only motifs" aria-hidden="true">
+    <img class="m m-window" src="/motifs/window-rays.webp" alt="" loading="lazy" />
+    <img class="m m-mask" src="/motifs/cracked-mask.webp" alt="" loading="lazy" />
+    <img class="m m-script" src="/motifs/script-cross.webp" alt="" loading="lazy" />
+    <img class="m m-eyes" src="/motifs/eyes.webp" alt="" loading="lazy" />
+    <img class="m m-hands" src="/motifs/hands.webp" alt="" loading="lazy" />
+  </div>
 
   <p class="samples" aria-hidden="true"><span data-hero-samples>{w.live}</span></p>
 
@@ -41,7 +48,11 @@ const w = t(Astro.url).hero;
     const { startHero } = await import("../scripts/hero");
     startHero(root!);
   };
-  if (root) {
+  let started = false;
+  const boot = (): void => {
+    // The goth style has no live render: its hero is made of the board's images.
+    if (!root || started || document.documentElement.dataset.theme === "goth") return;
+    started = true;
     // With reduced motion the path tracer does not run: the rendered still stays.
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) root.classList.add("is-static");
     // On touch screens the tracer would hold the processor while the page loads: it waits for a touch.
@@ -49,7 +60,9 @@ const w = t(Astro.url).hero;
       root.classList.add("is-static", "is-waiting");
       root.addEventListener("pointerdown", start, { once: true });
     } else start();
-  }
+  };
+  boot();
+  window.addEventListener("themechange", boot);
 </script>
 
 <style>

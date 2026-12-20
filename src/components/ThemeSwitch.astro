@@ -1,0 +1,84 @@
+---
+import { t } from "../lib/i18n";
+import { THEMES } from "../lib/themes";
+
+/** Lets the visitor pick the site's style. The choice is kept in this browser. */
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+const w = t(Astro.url).theme;
+---
+
+<div class:list={["theme-switch", className]} role="group" aria-label={w.label} data-theme-switch>
+  {
+    THEMES.map((theme) => (
+      <button type="button" data-theme-choice={theme} aria-pressed="false">
+        {w.names[theme]}
+      </button>
+    ))
+  }
+</div>
+
+<script>
+  import { STORAGE_KEY, THEMES, type Theme } from "../lib/themes";
+
+  const root = document.documentElement;
+  const sync = (): void => {
+    const current = root.dataset.theme;
+    document.querySelectorAll<HTMLButtonElement>("[data-theme-choice]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.themeChoice === current)));
+    const colors = (window as unknown as { __themeColors?: Record<string, string> }).__themeColors;
+    const meta = document.querySelector<HTMLMetaElement>("[data-theme-color]");
+    if (meta && colors && current) meta.content = colors[current];
+  };
+  const choose = (theme: Theme): void => {
+    if (root.dataset.theme === theme) return;
+    root.dataset.theme = theme;
+    try {
+      localStorage.setItem(STORAGE_KEY, theme);
+    } catch {}
+    sync();
+    window.dispatchEvent(new CustomEvent("themechange", { detail: theme }));
+  };
+  document.querySelectorAll<HTMLButtonElement>("[data-theme-choice]").forEach((b) =>
+    b.addEventListener("click", () => {
+      const theme = b.dataset.themeChoice as Theme;
+      if ((THEMES as readonly string[]).includes(theme)) choose(theme);
+    }),
+  );
+  sync();
+</script>
+
+<style>
+  .theme-switch {
+    display: inline-flex;
+    padding: 2px;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    font-size: 12px;
+  }
+  button {
+    padding: 4px 10px;
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    border-radius: 999px;
+    opacity: 0.6;
+    cursor: pointer;
+    transition: opacity 0.3s var(--ease);
+  }
+  button:hover {
+    opacity: 1;
+  }
+  button[aria-pressed="true"] {
+    opacity: 1;
+    background: currentColor;
+  }
+  /* The label of the chosen style shows through its pill. */
+  button[aria-pressed="true"] {
+    color: var(--black);
+    background: var(--ink);
+  }
+</style>

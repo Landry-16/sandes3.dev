@@ -29,6 +29,7 @@ const sizes = size === "large" ? "(max-width: 900px) 100vw, 58vw" : "(max-width:
       }
     </div>
     <div class="caption">
+      <p class="goth-only kicker"><span aria-hidden="true">† </span>{term(lang, data.kind)} · {data.year}</p>
       <h3>{data.title}</h3>
       <p class="summary">{data.summary}</p>
       {data.role && <p class="role">{data.role}</p>}

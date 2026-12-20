@@ -46,6 +46,7 @@ const fr = {
   other: { lang: "en", label: "English", short: "EN" },
   nav: { label: "Navigation principale", hackathons: "Hackathons", projects: "Projets", experiences: "Expériences", freelance: "Freelance", cv: "CV", contact: "Contact", menu: "Menu", close: "Fermer" },
   footer: { home: "Retour à l'accueil", contact: "Me contacter" },
+  theme: { label: "Style du site", names: { sobre: "Sobre", goth: "Goth" } },
   home: {
     title: "Sandes Savarimuthu : développeur web et logiciel à Paris",
     description: "Développeur logiciel et web à Paris, sites vitrines pour indépendants, logiciels en C++, Rust et TypeScript. Disponible pour des missions.",
@@ -170,6 +171,7 @@ const en: typeof fr = {
   other: { lang: "fr", label: "Français", short: "FR" },
   nav: { label: "Main navigation", hackathons: "Hackathons", projects: "Projects", experiences: "Experience", freelance: "Freelance", cv: "CV", contact: "Contact", menu: "Menu", close: "Close" },
   footer: { home: "Back to the home page", contact: "Get in touch" },
+  theme: { label: "Site style", names: { sobre: "Minimal", goth: "Goth" } },
   home: {
     title: "Sandes Savarimuthu: web and software developer in Paris",
     description: "Software and web developer in Paris: showcase websites for independents, software in C++, Rust and TypeScript. Open to projects and internships.",

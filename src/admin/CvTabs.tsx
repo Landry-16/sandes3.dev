@@ -376,8 +376,24 @@ export function ProfileTab() {
   const ws = useWorkspace();
   const profile = ws.profile();
   const edit = (l: "fr" | "en", key: string, value: string) => ws.setProfile({ ...profile, [l]: { ...profile[l], [key]: value } });
+  const themes = [
+    ["sobre", "Sobre", "La version 3 : noir, lumière qui suit la souris, rendu 3D en direct."],
+    ["goth", "Goth", "La version 4 : gothique, titres en blackletter, images du tableau en motifs."],
+  ] as const;
+  const theme = profile.theme === "sobre" ? "sobre" : "goth";
   return (
     <section class="tab">
+      <div class="field">
+        <span class="field-label">Style par défaut</span>
+        <p class="hint">Le style que voit un visiteur qui n'a pas encore choisi. Chacun peut ensuite changer de style depuis le menu du site, et son choix est gardé dans son navigateur.</p>
+        <div class="chips">
+          {themes.map(([id, label, detail]) => (
+            <button type="button" class={`chip${id === theme ? " on" : ""}`} aria-pressed={id === theme} title={detail} onClick={() => ws.setProfile({ ...profile, theme: id })}>
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
       <p class="hint">Le texte de présentation de l'accueil. Les liens et l'adresse e-mail restent dans le code (src/data/profile.ts).</p>
       <div class="two narrow">
         {(["fr", "en"] as const).map((l) => (

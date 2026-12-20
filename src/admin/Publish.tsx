@@ -32,7 +32,11 @@ export function describe(ws: Workspace): Item[] {
   for (const [path, text] of Object.entries(ws.draft.files)) {
     const before = ws.snapshot.files[path];
     if (path === CV_FILE) add("cv", "CV, expériences et hackathons", path, "Modifiés");
-    else if (path === PROFILE_FILE) add("profile", "Profil", path, "Textes de l'accueil modifiés");
+    else if (path === PROFILE_FILE) {
+      const was = JSON.parse(before ?? "{}") as { theme?: string };
+      const now = JSON.parse(text ?? "{}") as { theme?: string };
+      add("profile", "Profil", path, was.theme !== now.theme ? `Style par défaut : ${now.theme === "goth" ? "Goth" : "Sobre"}` : "Textes de l'accueil modifiés");
+    }
     else if (path.startsWith(PROJECTS_DIR) || path.startsWith(PROJECTS_EN_DIR)) {
       const slug = slugOf(path);
       const fr = front(ws.file(PROJECTS_DIR + slug + ".md") ?? ws.snapshot.files[PROJECTS_DIR + slug + ".md"]);

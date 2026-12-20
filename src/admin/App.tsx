@@ -13,7 +13,7 @@ const TABS: [Tab, string][] = [
   ["hackathons", "Hackathons"],
   ["experiences", "Expériences"],
   ["cv", "CV"],
-  ["profile", "Profil"],
+  ["profile", "Profil et style"],
 ];
 
 /** The route lives in the hash, so a reload keeps the open tab or project. */

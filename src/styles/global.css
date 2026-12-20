@@ -148,3 +148,8 @@ p {
 .btn-dark:hover {
   box-shadow: 0 10px 30px rgba(10, 10, 10, 0.25);
 }
+
+/* Markup that only the goth style shows (see goth.css). */
+.goth-only {
+  display: none;
+}

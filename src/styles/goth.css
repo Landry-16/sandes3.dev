@@ -1,0 +1,978 @@
+/*
+ * Goth: the second look of the site (Figma "sandes4 · Goth").
+ * Ink black, bone, one blood red used sparingly. Blackletter for the big titles,
+ * Garamond to read, mono for labels. The images of the Pinterest board only set the
+ * mood: black and white, faded at the edges, blended into the background as motifs.
+ * Project and hackathon pictures stay their own screenshots.
+ *
+ * Every rule hangs off html[data-theme="goth"]; without it the page is the sober theme.
+ * Astro scopes component styles by adding an attribute to every part of a selector, which
+ * can outweigh a plain override. ":not(#_)" matches every page but counts as an id, so the
+ * theme's rules always win over the components' own.
+ */
+html[data-theme="goth"] {
+  --black: #070707;
+  --surface: #0f0e0d;
+  --stone: #161412;
+  --ink: #ece6da;
+  --ink-mute: #a39e95;
+  --smoke: #6e6862;
+  --line: #2a2725;
+  --line-strong: #4a4541;
+  --blood: #8e1116;
+  --ember: #c4231f;
+  --paper: #0d0c0b;
+  --paper-ink: #ece6da;
+  --paper-mute: #8a847b;
+  --paper-line: #2a2725;
+
+  --blackletter: "UnifrakturMaguntia", "Old English Text MT", serif;
+  --serif: "Cormorant Garamond", Garamond, "Times New Roman", serif;
+  --sans: "EB Garamond", Garamond, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+
+  font-weight: 400;
+  font-size: 17px;
+}
+
+html[data-theme="goth"]:not(#_) ::selection {
+  background: var(--blood);
+  color: var(--ink);
+}
+
+html[data-theme="goth"]:not(#_) h1,
+html[data-theme="goth"]:not(#_) h2 {
+  font-family: var(--blackletter);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1;
+}
+html[data-theme="goth"]:not(#_) h3 {
+  font-family: var(--serif);
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.1;
+}
+
+html[data-theme="goth"]:not(#_) .goth-only {
+  display: block;
+}
+
+/* Labels: small mono capitals. */
+html[data-theme="goth"]:not(#_) .kicker,
+html[data-theme="goth"]:not(#_) .card .meta,
+html[data-theme="goth"]:not(#_) .hackathon .meta,
+html[data-theme="goth"]:not(#_) .parcours .period,
+html[data-theme="goth"]:not(#_) .parcours .group-label,
+html[data-theme="goth"]:not(#_) .facts dt,
+html[data-theme="goth"]:not(#_) .crumb,
+html[data-theme="goth"]:not(#_) .private,
+html[data-theme="goth"]:not(#_) .next span,
+html[data-theme="goth"]:not(#_) .availability,
+html[data-theme="goth"]:not(#_) .count,
+html[data-theme="goth"]:not(#_) .filter-label,
+html[data-theme="goth"]:not(#_) .page-footer,
+html[data-theme="goth"]:not(#_) .label-kind,
+html[data-theme="goth"]:not(#_) .number {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ------------------------------------------------------------------ Buttons */
+html[data-theme="goth"]:not(#_) .btn {
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 0;
+  font: 500 11px/1 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+html[data-theme="goth"]:not(#_) .btn-light,
+html[data-theme="goth"]:not(#_) .btn-dark,
+html[data-theme="goth"]:not(#_) .is-page .btn-dark {
+  background: var(--ink);
+  color: var(--black);
+  box-shadow: none;
+}
+html[data-theme="goth"]:not(#_) .btn-light:hover,
+html[data-theme="goth"]:not(#_) .btn-dark:hover {
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--blood), 0 0 32px rgba(142, 17, 22, 0.45);
+}
+html[data-theme="goth"]:not(#_) .btn-ghost {
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+html[data-theme="goth"]:not(#_) .btn-ghost:hover {
+  border-color: var(--ink);
+}
+
+/* ------------------------------------------------------------------ Motifs
+ * Board images behind the content: grey, screen-blended, faded by a radial mask.
+ * Sections get them as pseudo-elements, so the sober theme never downloads them. */
+html[data-theme="goth"]:not(#_) .hackathons,
+html[data-theme="goth"]:not(#_) .projects,
+html[data-theme="goth"]:not(#_) .parcours,
+html[data-theme="goth"]:not(#_) .demos,
+html[data-theme="goth"]:not(#_) .contact,
+html[data-theme="goth"]:not(#_) .brief,
+html[data-theme="goth"]:not(#_) .page {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+}
+html[data-theme="goth"]:not(#_) .hackathons::before,
+html[data-theme="goth"]:not(#_) .hackathons::after,
+html[data-theme="goth"]:not(#_) .projects::before,
+html[data-theme="goth"]:not(#_) .projects::after,
+html[data-theme="goth"]:not(#_) .parcours::before,
+html[data-theme="goth"]:not(#_) .parcours::after,
+html[data-theme="goth"]:not(#_) .demos::before,
+html[data-theme="goth"]:not(#_) .demos::after,
+html[data-theme="goth"]:not(#_) .contact::before,
+html[data-theme="goth"]:not(#_) .contact::after,
+html[data-theme="goth"]:not(#_) .brief::before,
+html[data-theme="goth"]:not(#_) .page::before,
+html[data-theme="goth"]:not(#_) .page::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: auto;
+  pointer-events: none;
+  background: var(--motif) center / cover no-repeat;
+  filter: grayscale(1) contrast(1.1);
+  mix-blend-mode: screen;
+  opacity: var(--motif-opacity, 0.3);
+  -webkit-mask-image: radial-gradient(closest-side, #000 25%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 25%, transparent 100%);
+}
+
+html[data-theme="goth"]:not(#_) .brief::before {
+  --motif: url("/motifs/thorns.webp");
+  --motif-opacity: 0.32;
+  left: 50%;
+  top: -60px;
+  width: min(1400px, 140vw);
+  height: 220px;
+  transform: translateX(-50%);
+}
+html[data-theme="goth"]:not(#_) .hackathons::before {
+  --motif: url("/motifs/candles.webp");
+  left: -120px;
+  bottom: -60px;
+  width: 520px;
+  height: 640px;
+}
+html[data-theme="goth"]:not(#_) .hackathons::after {
+  --motif: url("/motifs/angels-fog.webp");
+  --motif-opacity: 0.22;
+  right: -140px;
+  top: 40px;
+  width: 640px;
+  height: 520px;
+}
+html[data-theme="goth"]:not(#_) .projects::before {
+  --motif: url("/motifs/statue-branches.webp");
+  --motif-opacity: 0.22;
+  left: -200px;
+  top: 30%;
+  width: 640px;
+  height: 760px;
+}
+html[data-theme="goth"]:not(#_) .projects::after {
+  --motif: url("/motifs/winged-eye.webp");
+  --motif-opacity: 0.28;
+  right: -120px;
+  top: 0;
+  width: 560px;
+  height: 480px;
+}
+html[data-theme="goth"]:not(#_) .parcours::before {
+  --motif: url("/motifs/white-angel.webp");
+  --motif-opacity: 0.2;
+  left: 48%;
+  top: -40px;
+  width: 560px;
+  height: 520px;
+}
+html[data-theme="goth"]:not(#_) .parcours::after {
+  --motif: url("/motifs/rosaries.webp");
+  --motif-opacity: 0.18;
+  right: -160px;
+  bottom: 40px;
+  width: 520px;
+  height: 560px;
+}
+html[data-theme="goth"]:not(#_) .demos::before {
+  --motif: url("/motifs/theatre-masks.webp");
+  --motif-opacity: 0.26;
+  right: -140px;
+  top: -40px;
+  width: 620px;
+  height: 640px;
+}
+html[data-theme="goth"]:not(#_) .demos::after {
+  --motif: url("/motifs/spider.webp");
+  --motif-opacity: 0.16;
+  left: -120px;
+  bottom: 0;
+  width: 440px;
+  height: 440px;
+}
+html[data-theme="goth"]:not(#_) .contact::before {
+  --motif: url("/motifs/candles-cluster.webp");
+  --motif-opacity: 0.34;
+  left: -100px;
+  top: 0;
+  width: 560px;
+  height: 680px;
+}
+html[data-theme="goth"]:not(#_) .contact::after {
+  --motif: url("/motifs/weeping-virgin.webp");
+  --motif-opacity: 0.26;
+  right: -120px;
+  top: 40px;
+  width: 560px;
+  height: 680px;
+}
+/* Inner pages: a window in the corner, hands lower down. */
+html[data-theme="goth"]:not(#_) .page::before {
+  --motif: url("/motifs/windows-nave.webp");
+  --motif-opacity: 0.28;
+  right: -120px;
+  top: 0;
+  width: 620px;
+  height: 720px;
+}
+html[data-theme="goth"]:not(#_) .page::after {
+  --motif: url("/motifs/hands-face.webp");
+  --motif-opacity: 0.18;
+  left: -160px;
+  top: 55%;
+  width: 560px;
+  height: 640px;
+}
+
+/* ------------------------------------------------------------------ Header */
+html[data-theme="goth"]:not(#_) .site-header {
+  mix-blend-mode: normal;
+  color: var(--ink);
+  padding-block: calc(env(safe-area-inset-top, 0px) + 16px) 16px;
+  background: linear-gradient(to bottom, rgba(7, 7, 7, 0.94), rgba(7, 7, 7, 0.72) 70%, transparent);
+  border-bottom: 1px solid rgba(42, 39, 37, 0.7);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+html[data-theme="goth"]:not(#_) .site-header .brand,
+html[data-theme="goth"]:not(#_) .menu-brand {
+  font-family: var(--blackletter);
+  font-weight: 400;
+  font-size: 23px;
+  letter-spacing: 0;
+}
+html[data-theme="goth"]:not(#_) .site-header ul {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+html[data-theme="goth"]:not(#_) .site-header .desktop a.is-lit,
+html[data-theme="goth"]:not(#_) .site-header .desktop a[aria-current="page"] {
+  text-decoration-color: var(--ember);
+}
+html[data-theme="goth"]:not(#_) .site-header .desktop .cv {
+  border-radius: 0;
+  border-color: var(--line-strong);
+  padding: 7px 12px;
+}
+html[data-theme="goth"]:not(#_) .menu-button,
+html[data-theme="goth"]:not(#_) .menu-close {
+  border-radius: 0;
+  font: 400 11px/1 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-color: var(--line-strong);
+}
+html[data-theme="goth"]:not(#_) .menu-panel nav a {
+  font-family: var(--blackletter);
+}
+html[data-theme="goth"]:not(#_) .theme-switch {
+  border-radius: 0;
+  border-color: var(--line-strong);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+html[data-theme="goth"]:not(#_) .theme-switch button {
+  border-radius: 0;
+}
+html[data-theme="goth"]:not(#_) .theme-switch button[aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--blood);
+}
+
+/* ------------------------------------------------------------------ Hero */
+html[data-theme="goth"]:not(#_) .hero {
+  height: auto;
+  min-height: min(100svh, 940px);
+  background: var(--black);
+  cursor: auto;
+}
+html[data-theme="goth"]:not(#_) .hero .poster,
+html[data-theme="goth"]:not(#_) .hero .scene,
+html[data-theme="goth"]:not(#_) .hero .samples,
+html[data-theme="goth"]:not(#_) .hero .hint {
+  display: none;
+}
+html[data-theme="goth"]:not(#_) .hero .shade {
+  inset: 55% 0 0 0;
+  z-index: 1;
+  background: linear-gradient(to bottom, transparent, var(--black));
+}
+html[data-theme="goth"]:not(#_) .hero .motifs {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+html[data-theme="goth"]:not(#_) .hero .m {
+  position: absolute;
+  max-width: none;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.15);
+  mix-blend-mode: screen;
+  -webkit-mask-image: radial-gradient(closest-side, #000 30%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 30%, transparent 100%);
+  animation: motif-in 2.4s var(--ease) both;
+}
+html[data-theme="goth"]:not(#_) .hero .m-mask {
+  right: -4%;
+  top: 2%;
+  width: min(62vw, 900px);
+  height: min(62vw, 900px);
+  opacity: 0.55;
+}
+html[data-theme="goth"]:not(#_) .hero .m-window {
+  right: 26%;
+  top: -10%;
+  width: min(36vw, 520px);
+  height: min(48vw, 680px);
+  opacity: 0.3;
+}
+html[data-theme="goth"]:not(#_) .hero .m-script {
+  left: 32%;
+  bottom: -6%;
+  width: min(34vw, 500px);
+  height: min(30vw, 440px);
+  opacity: 0.22;
+}
+html[data-theme="goth"]:not(#_) .hero .m-eyes {
+  left: -8%;
+  bottom: -12%;
+  width: min(40vw, 560px);
+  height: min(36vw, 500px);
+  opacity: 0.16;
+}
+html[data-theme="goth"]:not(#_) .hero .m-hands {
+  right: 4%;
+  bottom: -14%;
+  width: min(32vw, 460px);
+  height: min(32vw, 460px);
+  opacity: 0.2;
+}
+@keyframes motif-in {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+}
+html[data-theme="goth"]:not(#_) .hero .content {
+  position: relative;
+  inset: auto;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 28px;
+  padding: clamp(130px, 16vh, 180px) var(--gutter) clamp(72px, 10vh, 120px);
+}
+html[data-theme="goth"]:not(#_) .hero .name {
+  mix-blend-mode: normal;
+  color: var(--ink);
+  line-height: 0.9;
+  letter-spacing: 0;
+}
+html[data-theme="goth"]:not(#_) .hero .name span {
+  font-family: var(--blackletter);
+  font-size: clamp(110px, 17vw, 240px);
+  text-shadow: 0 0 60px rgba(0, 0, 0, 0.8);
+}
+html[data-theme="goth"]:not(#_) .hero .name em {
+  margin-top: 8px;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(30px, 3.4vw, 48px);
+  color: var(--ink-mute);
+}
+html[data-theme="goth"]:not(#_) .hero .intro {
+  width: 560px;
+  gap: 22px;
+}
+html[data-theme="goth"]:not(#_) .hero .lede {
+  font-size: 19px;
+  line-height: 1.5;
+}
+html[data-theme="goth"]:not(#_) .hero .lede strong {
+  font-weight: 500;
+}
+html[data-theme="goth"]:not(#_) .hero .dot {
+  border-radius: 0;
+  width: 6px;
+  height: 6px;
+  background: var(--ember);
+  box-shadow: 0 0 12px 2px rgba(196, 35, 31, 0.7);
+}
+
+/* ------------------------------------------------------------------ Key figures */
+html[data-theme="goth"]:not(#_) .brief {
+  background: transparent;
+  border-block: 1px solid var(--line);
+}
+html[data-theme="goth"]:not(#_) .brief .value {
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+html[data-theme="goth"]:not(#_) .brief .label {
+  font-size: 15px;
+}
+
+/* ------------------------------------------------------------------ Section heads
+ * A hairline with a red cross, the "see all" link above it, the blackletter title under it. */
+html[data-theme="goth"]:not(#_) .hackathons .head,
+html[data-theme="goth"]:not(#_) .projects .head,
+html[data-theme="goth"]:not(#_) .parcours .head,
+html[data-theme="goth"]:not(#_) .demos .head {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-content: start;
+  align-items: start;
+  gap: 18px;
+  padding-top: 44px;
+  border-top: 1px solid var(--line);
+}
+html[data-theme="goth"]:not(#_) .hackathons .head::before,
+html[data-theme="goth"]:not(#_) .projects .head::before,
+html[data-theme="goth"]:not(#_) .parcours .head::before,
+html[data-theme="goth"]:not(#_) .demos .head::before {
+  content: "†";
+  position: absolute;
+  top: -0.72em;
+  left: 0;
+  padding-right: 12px;
+  font-family: var(--serif);
+  font-size: 22px;
+  color: var(--ember);
+  background: var(--black);
+}
+html[data-theme="goth"]:not(#_) .demos .head {
+  margin-inline: auto;
+  max-width: calc(var(--max) - 2 * var(--gutter));
+  padding-inline: 0;
+}
+html[data-theme="goth"]:not(#_) .hackathons h2,
+html[data-theme="goth"]:not(#_) .projects h2,
+html[data-theme="goth"]:not(#_) .parcours h2,
+html[data-theme="goth"]:not(#_) .demos h2 {
+  font-size: clamp(64px, 9vw, 128px);
+}
+html[data-theme="goth"]:not(#_) .hackathons .aside,
+html[data-theme="goth"]:not(#_) .projects .aside {
+  max-width: 640px;
+  font-size: 17px;
+}
+html[data-theme="goth"]:not(#_) .hackathons .all,
+html[data-theme="goth"]:not(#_) .projects .all,
+html[data-theme="goth"]:not(#_) .parcours .more,
+html[data-theme="goth"]:not(#_) .parcours .cv-web {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+html[data-theme="goth"]:not(#_) .hackathons:not(.is-page) .all,
+html[data-theme="goth"]:not(#_) .projects .all {
+  position: absolute;
+  top: -32px;
+  right: 0;
+}
+html[data-theme="goth"]:not(#_) .hackathons .all:hover,
+html[data-theme="goth"]:not(#_) .projects .all:hover,
+html[data-theme="goth"]:not(#_) .parcours .more:hover {
+  color: var(--ember);
+}
+
+/* ------------------------------------------------------------------ Hackathons */
+html[data-theme="goth"]:not(#_) .hackathons {
+  background: transparent;
+}
+html[data-theme="goth"]:not(#_) .hackathon {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 0;
+  border-radius: 0;
+  background: rgba(15, 14, 13, 0.86);
+  border-color: var(--line);
+}
+html[data-theme="goth"]:not(#_) .hackathon:hover {
+  border-color: var(--line-strong);
+}
+html[data-theme="goth"]:not(#_) .hackathon .visual {
+  aspect-ratio: auto;
+  min-height: 260px;
+  margin: 22px 0 22px 22px;
+  border-radius: 999px 999px 0 0;
+  border: 1px solid var(--line-strong);
+  background: radial-gradient(ellipse at 50% 30%, #1d1b19, #070707 75%);
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+html[data-theme="goth"]:not(#_) .hackathon .visual img {
+  filter: grayscale(1) contrast(1.05) brightness(0.8);
+}
+html[data-theme="goth"]:not(#_) .hackathon:hover .visual img {
+  filter: grayscale(0.2);
+}
+html[data-theme="goth"]:not(#_) .hackathon .mark {
+  font-family: var(--blackletter);
+  font-style: normal;
+  font-size: clamp(30px, 3.2vw, 44px);
+  color: var(--ink);
+}
+html[data-theme="goth"]:not(#_) .hackathon .body {
+  align-content: start;
+  gap: 12px;
+}
+html[data-theme="goth"]:not(#_) .hackathon .badge {
+  padding: 5px 9px;
+  border-radius: 0;
+  border: 0;
+  color: var(--ink);
+  background: var(--blood);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+}
+html[data-theme="goth"]:not(#_) .hackathon h3 {
+  font-size: clamp(26px, 2.4vw, 34px);
+}
+html[data-theme="goth"]:not(#_) .hackathon .organizers {
+  font-style: italic;
+  font-size: 15px;
+}
+html[data-theme="goth"]:not(#_) .hackathon .line {
+  font-size: 15px;
+  color: var(--ink-mute);
+}
+html[data-theme="goth"]:not(#_) .hackathon .links {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+html[data-theme="goth"]:not(#_) .hackathon .links a {
+  text-decoration: none;
+}
+
+/* ------------------------------------------------------------------ Project cards: ogives */
+html[data-theme="goth"]:not(#_) .projects {
+  background: transparent;
+}
+html[data-theme="goth"]:not(#_) .projects .grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(48px, 5vw, 72px) clamp(24px, 2.4vw, 36px);
+}
+html[data-theme="goth"]:not(#_) .projects .grid > .card {
+  grid-column: auto;
+  margin-top: 0;
+}
+html[data-theme="goth"]:not(#_) .card .visual,
+html[data-theme="goth"]:not(#_) .card-large .visual {
+  aspect-ratio: 4 / 5;
+  background: radial-gradient(ellipse at 50% 30%, #1d1b19, #0b0a09 75%);
+  box-shadow: none;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100V34C0 15 26 5 50 0c24 5 50 15 50 34v66z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100V34C0 15 26 5 50 0c24 5 50 15 50 34v66z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+html[data-theme="goth"]:not(#_) .card .visual img,
+html[data-theme="goth"]:not(#_) .card .visual .cover {
+  filter: grayscale(1) contrast(1.06) brightness(calc(0.55 + var(--lit) * 0.45));
+}
+html[data-theme="goth"]:not(#_) .card .card-link:hover .visual img,
+html[data-theme="goth"]:not(#_) .card .card-link:focus-visible .visual img {
+  filter: grayscale(0.15) contrast(1.02) brightness(1);
+}
+html[data-theme="goth"]:not(#_) .card .kicker {
+  color: var(--ink-mute);
+}
+html[data-theme="goth"]:not(#_) .card .kicker span {
+  color: var(--ember);
+}
+html[data-theme="goth"]:not(#_) .card h3,
+html[data-theme="goth"]:not(#_) .card-large h3 {
+  font-size: clamp(26px, 2.2vw, 32px);
+}
+html[data-theme="goth"]:not(#_) .card .summary {
+  font-size: 16px;
+}
+html[data-theme="goth"]:not(#_) .card .meta {
+  color: var(--smoke);
+  font-size: 10px;
+}
+html[data-theme="goth"]:not(#_) .card .meta .source.public {
+  color: var(--ink-mute);
+}
+html[data-theme="goth"]:not(#_) .card .role {
+  font-style: italic;
+  font-size: 15px;
+}
+html[data-theme="goth"]:not(#_) .cover {
+  background: radial-gradient(circle at var(--pool-x) var(--pool-y), #26231f, #070707 70%);
+}
+html[data-theme="goth"]:not(#_) .cover-title {
+  font-family: var(--blackletter);
+}
+
+/* ------------------------------------------------------------------ Experiences */
+html[data-theme="goth"]:not(#_) .parcours {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-theme="goth"]:not(#_) .parcours .head {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+}
+html[data-theme="goth"]:not(#_) .parcours .lede {
+  font-size: 17px;
+  color: var(--ink-mute);
+}
+html[data-theme="goth"]:not(#_) .parcours .row {
+  border-color: var(--line);
+}
+html[data-theme="goth"]:not(#_) .parcours .title-cell {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(24px, 2vw, 30px);
+}
+html[data-theme="goth"]:not(#_) .parcours .place {
+  font-style: italic;
+  font-size: 15px;
+}
+html[data-theme="goth"]:not(#_) .parcours .summary {
+  font-size: 16px;
+  color: var(--ink-mute);
+}
+html[data-theme="goth"]:not(#_) .parcours .filters button {
+  border-radius: 0;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+html[data-theme="goth"]:not(#_) .parcours .filters button[aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--blood);
+  border-color: var(--blood);
+}
+html[data-theme="goth"]:not(#_) .parcours .rail-fill {
+  background: var(--ember);
+}
+
+/* ------------------------------------------------------------------ Freelance */
+html[data-theme="goth"]:not(#_) .demos {
+  background: transparent;
+}
+html[data-theme="goth"]:not(#_) .demos .head p {
+  font-size: 17px;
+}
+html[data-theme="goth"]:not(#_) .demos .strip {
+  background-color: transparent;
+  background-image: none;
+}
+html[data-theme="goth"]:not(#_) .demos .exposure {
+  border: 1px solid var(--line-strong);
+}
+html[data-theme="goth"]:not(#_) .demos .label-name {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 24px;
+}
+html[data-theme="goth"]:not(#_) .demos .step {
+  border-radius: 0;
+  border-color: var(--line-strong);
+}
+html[data-theme="goth"]:not(#_) .demos .freelance p {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(20px, 1.8vw, 24px);
+  line-height: 1.4;
+}
+html[data-theme="goth"]:not(#_) .demos .freelance strong {
+  font-style: normal;
+  font-weight: 500;
+}
+
+/* ------------------------------------------------------------------ Contact */
+html[data-theme="goth"]:not(#_) .contact {
+  background: transparent;
+}
+html[data-theme="goth"]:not(#_) .contact .beam {
+  display: none;
+}
+html[data-theme="goth"]:not(#_) .contact .portrait {
+  border-radius: 999px 999px 0 0;
+  filter: grayscale(1) contrast(1.05);
+  border: 1px solid var(--line-strong);
+}
+html[data-theme="goth"]:not(#_) .contact .inner {
+  justify-items: center;
+  text-align: center;
+}
+html[data-theme="goth"]:not(#_) .contact .email-row,
+html[data-theme="goth"]:not(#_) .contact .links {
+  justify-content: center;
+}
+html[data-theme="goth"]:not(#_) .contact h2 {
+  font-size: clamp(72px, 11vw, 160px);
+}
+html[data-theme="goth"]:not(#_) .contact .lede {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(20px, 2vw, 26px);
+}
+html[data-theme="goth"]:not(#_) .contact .email {
+  font-family: var(--serif);
+  text-decoration-color: var(--blood);
+}
+html[data-theme="goth"]:not(#_) .contact .copy {
+  border-radius: 0;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-color: var(--line-strong);
+}
+html[data-theme="goth"]:not(#_) .contact .links {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ------------------------------------------------------------------ Inner pages */
+html[data-theme="goth"]:not(#_) .page-footer {
+  color: var(--ink-mute);
+}
+html[data-theme="goth"]:not(#_) .page-footer a {
+  text-decoration: none;
+}
+html[data-theme="goth"]:not(#_) .page-footer a:first-child::before {
+  content: "S. Savarimuthu";
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--blackletter);
+  font-size: 22px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+}
+
+/* Projects list */
+html[data-theme="goth"]:not(#_) .page > div.wrap > .head h1 {
+  font-size: clamp(72px, 11vw, 168px);
+}
+html[data-theme="goth"]:not(#_) .page > div.wrap > .head p {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(20px, 2vw, 26px);
+  color: var(--ink-mute);
+}
+html[data-theme="goth"]:not(#_) .page .search {
+  border-radius: 0;
+  border-color: var(--line-strong);
+  background: rgba(7, 7, 7, 0.7);
+}
+html[data-theme="goth"]:not(#_) .page .search input {
+  font-family: var(--sans);
+  font-style: italic;
+  font-size: 16px;
+}
+html[data-theme="goth"]:not(#_) .page .search kbd {
+  border-radius: 0;
+  font-family: var(--mono);
+}
+html[data-theme="goth"]:not(#_) .page .filters button {
+  border-radius: 0;
+  border-color: var(--line-strong);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+html[data-theme="goth"]:not(#_) .page .filters button[aria-pressed="true"] {
+  color: var(--black);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+html[data-theme="goth"]:not(#_) .page .list {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: clamp(48px, 5vw, 72px) clamp(24px, 2.4vw, 36px);
+}
+
+/* One project: the cover under an ogive beside the title, then the story. */
+html[data-theme="goth"]:not(#_) .project {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: center;
+  column-gap: clamp(40px, 5vw, 80px);
+}
+html[data-theme="goth"]:not(#_) .project > .head {
+  grid-column: 2;
+  grid-row: 1;
+  margin-bottom: 0;
+}
+html[data-theme="goth"]:not(#_) .project > .hero-visual {
+  grid-column: 1;
+  grid-row: 1;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  margin: 0;
+  border: 0;
+  box-shadow: none;
+  background: radial-gradient(ellipse at 50% 30%, #1d1b19, #0b0a09 75%);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100V34C0 15 26 5 50 0c24 5 50 15 50 34v66z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100V34C0 15 26 5 50 0c24 5 50 15 50 34v66z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+html[data-theme="goth"]:not(#_) .project > .hero-visual img {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+}
+html[data-theme="goth"]:not(#_) .project > .body,
+html[data-theme="goth"]:not(#_) .project > .gallery,
+html[data-theme="goth"]:not(#_) .project > .next {
+  grid-column: 1 / -1;
+}
+html[data-theme="goth"]:not(#_) .project h1 {
+  font-size: clamp(56px, 7vw, 104px);
+}
+html[data-theme="goth"]:not(#_) .project .summary {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(20px, 2vw, 26px);
+  line-height: 1.35;
+  color: var(--ink);
+}
+html[data-theme="goth"]:not(#_) .project .facts dd {
+  font-size: 16px;
+}
+html[data-theme="goth"]:not(#_) .project .prose {
+  font-size: 18px;
+}
+html[data-theme="goth"]:not(#_) .project .prose h2 {
+  font-size: clamp(36px, 3.6vw, 52px);
+}
+html[data-theme="goth"]:not(#_) .project .prose code {
+  font-family: var(--mono);
+  background: var(--stone);
+  border-radius: 0;
+}
+html[data-theme="goth"]:not(#_) .project .next a {
+  font-family: var(--serif);
+}
+html[data-theme="goth"]:not(#_) .gallery .frame {
+  border-radius: 0;
+}
+
+/* ------------------------------------------------------------------ Small screens */
+@media (max-width: 1000px) {
+  html[data-theme="goth"]:not(#_) .projects .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  html[data-theme="goth"] {
+    font-size: 16px;
+  }
+  html[data-theme="goth"]:not(#_) .projects .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html[data-theme="goth"]:not(#_) .hero {
+    min-height: 0;
+  }
+  html[data-theme="goth"]:not(#_) .hero .content {
+    padding-top: 120px;
+  }
+  html[data-theme="goth"]:not(#_) .hero .name span {
+    font-size: clamp(88px, 27vw, 140px);
+  }
+  html[data-theme="goth"]:not(#_) .hero .m-mask {
+    right: -30%;
+    top: 4%;
+    width: 120vw;
+    height: 120vw;
+    opacity: 0.4;
+  }
+  html[data-theme="goth"]:not(#_) .hero .m-window {
+    right: -10%;
+    width: 70vw;
+    height: 90vw;
+  }
+  html[data-theme="goth"]:not(#_) .hero .m-script,
+  html[data-theme="goth"]:not(#_) .hero .m-hands {
+    display: none;
+  }
+  html[data-theme="goth"]:not(#_) .hero .m-eyes {
+    width: 90vw;
+    height: 80vw;
+  }
+  html[data-theme="goth"]:not(#_) .hackathon {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html[data-theme="goth"]:not(#_) .hackathon .visual {
+    min-height: 220px;
+    margin: 18px 18px 0;
+  }
+  html[data-theme="goth"]:not(#_) .parcours .head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html[data-theme="goth"]:not(#_) .project {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html[data-theme="goth"]:not(#_) .project > .head {
+    grid-column: 1;
+    grid-row: auto;
+    margin-top: 40px;
+  }
+  html[data-theme="goth"]:not(#_) .project > .hero-visual {
+    grid-row: auto;
+    order: -1;
+  }
+  html[data-theme="goth"]:not(#_) .hackathons::after,
+  html[data-theme="goth"]:not(#_) .projects::before,
+  html[data-theme="goth"]:not(#_) .page::after {
+    width: 380px;
+    height: 440px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="goth"]:not(#_) .hero .m {
+    animation: none;
+  }
+}

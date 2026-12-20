@@ -1,6 +1,15 @@
 # sandes3.dev
 
-Portfolio de Sandes Savarimuthu, développeur logiciel et web.
+Portfolio de Sandes Savarimuthu, développeur logiciel et web, avec deux styles au choix.
+
+## Styles (thèmes)
+
+- **Sobre** : la version 3, décrite plus bas (pièce sombre, path tracer en direct).
+- **Goth** : la version 4, d'après le Figma « sandes4 · Goth ». Titres en UnifrakturMaguntia, textes en Cormorant et EB Garamond, libellés en IBM Plex Mono. Les images du tableau Pinterest « Goth aesthetic » (dans `public/motifs/`, en niveaux de gris) servent seulement de motifs de fond ; les aperçus de projets restent leurs vraies captures.
+
+Chaque page est construite une seule fois. Le style est l'attribut `data-theme` de `<html>`, posé avant l'affichage par un petit script dans `src/layouts/Base.astro` : le choix du visiteur (bouton Sobre / Goth dans l'en-tête et le menu, gardé dans `localStorage`), sinon le style par défaut. Le style par défaut est le champ `theme` de `src/data/profile.json`, modifiable dans le backoffice (onglet « Profil et style »).
+
+Le style Sobre vit dans `src/styles/global.css` et les styles des composants. Le style Goth est entièrement dans `src/styles/goth.css`, sous `html[data-theme="goth"]`, plus quelques éléments marqués `goth-only` (motifs de l'accueil, catégorie des cartes). Pour ajouter un style : l'ajouter à `THEMES` dans `src/lib/themes.ts`, à `profileSchema`, aux libellés de `src/lib/i18n.ts`, puis écrire sa feuille.
 
 Le site est une pièce sombre éclairée par le curseur. L'accueil est rendu en direct par un path tracer WebGL2 (porté depuis [path-tracer-web](https://github.com/Landry-16/path-tracer-web)) : la lampe suit la souris et l'image reconverge à chaque déplacement. Le reste de la page est éclairé de la même façon, les projets s'illuminent quand la lumière s'en approche.
 

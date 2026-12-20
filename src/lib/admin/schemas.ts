@@ -95,7 +95,7 @@ export const cvSchema = z.object({
 });
 
 const profileLang = z.object({ role: z.string().min(1), tagline: z.string().min(1), availability: z.string().min(1) });
-export const profileSchema = z.object({ fr: profileLang, en: profileLang });
+export const profileSchema = z.object({ theme: z.enum(["sobre", "goth"]).optional(), fr: profileLang, en: profileLang });
 
 /** Splits a Markdown file into its front matter (YAML text) and body. */
 export function splitMarkdown(text: string): { front: string; body: string } | null {

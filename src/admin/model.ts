@@ -229,7 +229,7 @@ export class Workspace {
     this.setFile(CV_FILE, `${JSON.stringify(cv, null, 2)}\n`);
   }
 
-  profile(): { fr: Record<string, string>; en: Record<string, string> } {
+  profile(): { theme?: string; fr: Record<string, string>; en: Record<string, string> } {
     return JSON.parse(this.file(PROFILE_FILE) ?? '{"fr":{},"en":{}}');
   }
   setProfile(profile: unknown) {

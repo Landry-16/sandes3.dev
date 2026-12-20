@@ -2,8 +2,18 @@
 import "@fontsource/instrument-serif/400.css";
 import "@fontsource/instrument-serif/400-italic.css";
 import "@fontsource-variable/geologica";
+import "@fontsource/unifrakturmaguntia/400.css";
+import "@fontsource/cormorant-garamond/400.css";
+import "@fontsource/cormorant-garamond/400-italic.css";
+import "@fontsource/cormorant-garamond/500.css";
+import "@fontsource/eb-garamond/400.css";
+import "@fontsource/eb-garamond/400-italic.css";
+import "@fontsource/ibm-plex-mono/400.css";
+import "@fontsource/ibm-plex-mono/500.css";
 import "../styles/global.css";
+import "../styles/goth.css";
 import { switchPath, t } from "../lib/i18n";
+import { defaultTheme, STORAGE_KEY, THEMES, themeColor } from "../lib/themes";
 
 interface Props {
   title: string;
@@ -23,9 +33,19 @@ const [frUrl, enUrl] = w.lang === "en" ? [other, canonical] : [canonical, other]
 ---
 
 <!doctype html>
-<html lang={w.lang}>
+<html lang={w.lang} data-theme={defaultTheme}>
   <head>
     <meta charset="utf-8" />
+    <script is:inline define:vars={{ key: STORAGE_KEY, themes: THEMES, fallback: defaultTheme, colors: themeColor }}>
+      // Before the first paint: the visitor's own choice, else the default set in the backoffice.
+      let theme = fallback;
+      try {
+        const saved = localStorage.getItem(key);
+        if (themes.includes(saved)) theme = saved;
+      } catch {}
+      document.documentElement.dataset.theme = theme;
+      window.__themeColors = colors;
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -34,7 +54,7 @@ const [frUrl, enUrl] = w.lang === "en" ? [other, canonical] : [canonical, other]
     <link rel="alternate" hreflang="en" href={enUrl} />
     <link rel="alternate" hreflang="x-default" href={frUrl} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content={themeColor[defaultTheme]} data-theme-color />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
