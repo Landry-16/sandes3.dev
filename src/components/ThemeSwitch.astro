@@ -52,6 +52,8 @@ const w = t(Astro.url).theme;
 
 <style>
   .theme-switch {
+    /* The header ignores the pointer outside its links; the switch takes it back. */
+    pointer-events: auto;
     display: inline-flex;
     padding: 2px;
     border: 1px solid currentColor;
